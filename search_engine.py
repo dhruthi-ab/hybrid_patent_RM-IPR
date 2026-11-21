@@ -75,7 +75,15 @@ class HybridPatentSearch:
         if not os.path.exists(csv_path):
             raise FileNotFoundError(f"Patent dataset not found at: {csv_path}")
 
-        self.patents = pd.read_csv(csv_path).fillna("")
+        # Robust CSV reading with multi-encoding fallback (UTF-8, Latin-1, CP1252)
+        try:
+            self.patents = pd.read_csv(csv_path, encoding="utf-8").fillna("")
+        except UnicodeDecodeError:
+            try:
+                self.patents = pd.read_csv(csv_path, encoding="latin-1").fillna("")
+            except Exception:
+                self.patents = pd.read_csv(csv_path, encoding="utf-8", encoding_errors="replace").fillna("")
+
         missing = self.REQUIRED_COLUMNS - set(self.patents.columns)
         if missing:
             raise ValueError(f"Dataset missing required columns: {sorted(missing)}")

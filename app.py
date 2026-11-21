@@ -746,9 +746,20 @@ with tabs[4]:
         st.markdown("#### Upload Custom Patent CSV / Portfolio")
         uploaded_file = st.file_uploader("Upload CSV containing (patent_id, title, abstract)", type=["csv"])
         if uploaded_file is not None:
-            user_df = pd.read_csv(uploaded_file).fillna("")
+            # Multi-encoding fallback for international characters (e.g. Latin-1, CP1252)
+            try:
+                uploaded_file.seek(0)
+                user_df = pd.read_csv(uploaded_file, encoding="utf-8").fillna("")
+            except UnicodeDecodeError:
+                try:
+                    uploaded_file.seek(0)
+                    user_df = pd.read_csv(uploaded_file, encoding="latin-1").fillna("")
+                except Exception:
+                    uploaded_file.seek(0)
+                    user_df = pd.read_csv(uploaded_file, encoding="utf-8", encoding_errors="replace").fillna("")
+
             user_path = f"data/custom_{uploaded_file.name}"
-            user_df.to_csv(user_path, index=False)
+            user_df.to_csv(user_path, index=False, encoding="utf-8")
             st.success(f"Uploaded `{len(user_df)}` custom patents to `{user_path}`!")
             st.cache_resource.clear()
 
