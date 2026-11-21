@@ -372,7 +372,7 @@ with tabs[0]:
                     }
                 ))
                 fig_gauge.update_layout(height=260, margin=dict(l=20, r=20, t=40, b=20), paper_bgcolor="rgba(0,0,0,0)")
-                st.plotly_chart(fig_gauge, use_container_width=True)
+                st.plotly_chart(fig_gauge, use_container_width=True, key="prior_art_gauge")
                 st.caption(f"💡 **Analysis:** {novelty['summary']}")
 
             with col_radar:
@@ -415,7 +415,7 @@ with tabs[0]:
                         yaxis=dict(range=[0, 1.05], title="Normalized Score"),
                         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
                     )
-                    st.plotly_chart(fig_bar, use_container_width=True)
+                    st.plotly_chart(fig_bar, use_container_width=True, key="prior_art_modality_bar")
 
             # Keyword Overlap & Concept Differential
             st.markdown("#### 🔬 Keyword Saliency & Concept Differentiation")
@@ -546,7 +546,7 @@ with tabs[1]:
             yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.05)", title="Principal Component 2"),
             legend=dict(orientation="h", yanchor="bottom", y=-0.2, xanchor="center", x=0.5)
         )
-        st.plotly_chart(fig_map, use_container_width=True)
+        st.plotly_chart(fig_map, use_container_width=True, key="landscape_pca_map")
     else:
         st.info("Insufficient records in current corpus to generate 2D projection.")
 
@@ -596,7 +596,7 @@ with tabs[2]:
                     plot_bgcolor="rgba(0,0,0,0)",
                     legend=dict(orientation="h", y=-0.2)
                 )
-                st.plotly_chart(fig_pk, use_container_width=True)
+                st.plotly_chart(fig_pk, use_container_width=True, key="benchmark_fig_precision")
 
             with col_g2:
                 # Recall@K Curve
@@ -613,7 +613,7 @@ with tabs[2]:
                     plot_bgcolor="rgba(0,0,0,0)",
                     legend=dict(orientation="h", y=-0.2)
                 )
-                st.plotly_chart(fig_rk, use_container_width=True)
+                st.plotly_chart(fig_rk, use_container_width=True, key="benchmark_fig_recall")
 
             col_g3, col_g4 = st.columns(2)
             with col_g3:
@@ -627,7 +627,7 @@ with tabs[2]:
                     height=360
                 )
                 fig_map.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h", y=-0.2))
-                st.plotly_chart(fig_map, use_container_width=True)
+                st.plotly_chart(fig_map, use_container_width=True, key="benchmark_fig_map_mrr")
 
             with col_g4:
                 # Alpha Parameter Sweep Curve
@@ -646,7 +646,7 @@ with tabs[2]:
                     paper_bgcolor="rgba(0,0,0,0)",
                     plot_bgcolor="rgba(0,0,0,0)"
                 )
-                st.plotly_chart(fig_sweep, use_container_width=True)
+                st.plotly_chart(fig_sweep, use_container_width=True, key="benchmark_fig_alpha_sweep")
 
             # Row 3: Vocabulary Mismatch Recovery Rate
             if "VMRR@10 (%)" in summary_df.columns:
@@ -661,8 +661,7 @@ with tabs[2]:
                     height=320
                 )
                 fig_vmrr.update_layout(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", showlegend=False)
-                st.plotly_chart(fig_vmrr, use_container_width=True)
-                st.plotly_chart(fig_sweep, use_container_width=True)
+                st.plotly_chart(fig_vmrr, use_container_width=True, key="benchmark_fig_vmrr")
     else:
         st.warning("Ground-truth benchmark query file not detected in `data/benchmark_queries.json`.")
 
@@ -718,7 +717,7 @@ with tabs[3]:
                 loss_df = pd.DataFrame(tr["loss_curve"])
                 fig_loss = px.line(loss_df, x="epoch", y="loss", markers=True, title="Training Loss Convergence")
                 fig_loss.update_layout(height=260, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
-                st.plotly_chart(fig_loss, use_container_width=True)
+                st.plotly_chart(fig_loss, use_container_width=True, key="trainer_loss_convergence")
         elif has_finetuned:
             st.success("✅ **Fine-Tuned Patent Model Found:** `models/patent_hybrid_finetuned` is ready and selectable in the sidebar!")
         else:
@@ -764,14 +763,14 @@ with tabs[4]:
             domain_counts.columns = ["Domain", "Count"]
             fig_donut = px.pie(domain_counts, names="Domain", values="Count", hole=0.5, title="Corpus Technological Sectors")
             fig_donut.update_layout(height=300, paper_bgcolor="rgba(0,0,0,0)")
-            st.plotly_chart(fig_donut, use_container_width=True)
+            st.plotly_chart(fig_donut, use_container_width=True, key="dataset_domain_donut")
 
     with col_stat2:
         # Document word count histogram
         words_per_doc = search_engine.patents["text"].apply(lambda x: len(str(x).split()))
         fig_hist = px.histogram(words_per_doc, nbins=30, title="Document Word Count Distribution", labels={"value": "Words"})
         fig_hist.update_layout(height=300, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", showlegend=False)
-        st.plotly_chart(fig_hist, use_container_width=True)
+        st.plotly_chart(fig_hist, use_container_width=True, key="dataset_word_count_hist")
 
     # Searchable Data Table
     st.markdown("#### Browse Corpus Records")
