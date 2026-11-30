@@ -1,0 +1,527 @@
+"""Automated Verification & Unit Test Suite for Hybrid AI Patent Retrieval Platform."""
+
+import json
+import os
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from claim_mapper import (
+    LEGAL_DISCLAIMER,
+    build_patent_explanations,
+    classify_element_match,
+    extract_invention_elements,
+)
+from download_uspto import (
+    _format_google_patent_url,
+    clean_extracted_title,
+    fetch_from_ccdv_abstracts,
+    normalize_patent_text,
+    validate_patent_dataset,
+)
+from evaluator import (
+    audit_benchmark_provenance,
+    compute_average_precision,
+    compute_ndcg_at_k,
+    compute_paired_significance,
+    compute_reciprocal_rank,
+)
+from query_analyzer import analyze_invention_query, refine_query_for_benchmark
+from report_generator import (
+    generate_html_report,
+    generate_json_report,
+    generate_markdown_report,
+)
+from search_engine import (
+    HybridPatentSearch,
+    derive_patent_family_id,
+    derive_patent_family_with_source,
+    matches_cpc_hierarchy,
+    minmax_scale,
+    parse_cpc_hierarchy,
+    patent_tokenize,
+    validate_section_weights,
+)
+from trainer import PatentModelTrainer
+
+
+class TestCoreUtilities(unittest.TestCase):
+    def test_patent_tokenize_filters_boilerplate(self):
+        tokens = patent_tokenize("A method comprising: wherein said sparse attention routes tokens.")
+        self.assertNotIn("wherein", tokens)
+        self.assertNotIn("said", tokens)
+        self.assertNotIn("comprising", tokens)
+        self.assertIn("sparse", tokens)
+        self.assertIn("attention", tokens)
+        self.assertEqual(patent_tokenize(None), [])
+
+    def test_minmax_scale_edge_cases(self):
+        self.assertEqual(len(minmax_scale(np.array([], dtype=np.float32))), 0)
+        const = minmax_scale(np.array([3.0, 3.0, 3.0], dtype=np.float32))
+        self.assertTrue(np.allclose(const, [0.0, 0.0, 0.0]))
+        scaled = minmax_scale(np.array([10.0, 20.0, 30.0], dtype=np.float32))
+        self.assertTrue(np.allclose(scaled, [0.0, 0.5, 1.0]))
+
+    def test_validate_section_weights(self):
+        norm = validate_section_weights({"title": 2.0, "abstract": 2.0, "description": 0.0, "claims": 4.0})
+        self.assertAlmostEqual(sum(norm.values()), 1.0)
+        self.assertAlmostEqual(norm["claims"], 0.5)
+        with self.assertRaises(ValueError):
+            validate_section_weights({"title": -0.1, "abstract": 1.0})
+        with self.assertRaises(ValueError):
+            validate_section_weights({"title": 0.0, "abstract": 0.0, "description": 0.0, "claims": 0.0})
+
+    def test_download_uspto_provenance_and_no_fabricated_metadata(self):
+        self.assertEqual(normalize_patent_text("Engine &# 39 ; s valve"), "Engine's valve")
+        self.assertEqual(clean_extracted_title("A device for engine &# 39 ; s intake."), "Device For Engine'S Intake")
+        self.assertEqual(_format_google_patent_url("US10872291B2"), "https://patents.google.com/patent/US10872291B2/en")
+        self.assertEqual(_format_google_patent_url("CCDV-VAL-00001"), "")
+
+        mock_df = pd.DataFrame([
+            {"text": "a system for neural network &# 39 ; s quantization.", "label": 6},
+            {"text": "solid state lithium sulfide battery electrolyte.", "label": 7},
+        ])
+        with patch("download_uspto.pd.read_parquet", return_value=mock_df):
+            out = fetch_from_ccdv_abstracts(n_samples=2)
+        self.assertIsNotNone(out)
+        self.assertEqual(len(out), 2)
+        self.assertTrue(all(pid.startswith("CCDV-VAL-") for pid in out["patent_id"]))
+        self.assertTrue(all(c == "" for c in out["claims"]))
+        self.assertTrue(all(c == "" for c in out["cpc_class"]))
+        self.assertTrue(all(d == "" for d in out["filing_date"]))
+        self.assertTrue(all(a == "" for a in out["assignee"]))
+        self.assertFalse(bool(out["metadata_verified"].any()))
+
+
+class TestEvaluationMetrics(unittest.TestCase):
+    def test_ir_metrics(self):
+        ranked = ["P1", "P2", "P3", "P4"]
+        rel = {"P1", "P3"}
+        self.assertAlmostEqual(compute_average_precision(ranked, rel), (1.0 + 2.0 / 3.0) / 2.0)
+        self.assertAlmostEqual(compute_reciprocal_rank(ranked, rel), 1.0)
+        self.assertAlmostEqual(compute_reciprocal_rank(["P2", "P3"], rel), 0.5)
+        self.assertGreater(compute_ndcg_at_k(ranked, rel, k=4), 0.8)
+
+    def test_paired_significance_and_fallbacks(self):
+        sig = compute_paired_significance([0.81, 0.92, 0.69, 0.88, 0.95], [0.50, 0.60, 0.40, 0.55, 0.65])
+        self.assertGreater(sig["delta_map"], 0.25)
+        self.assertLess(sig["ttest_p"], 0.01)
+
+        const_diff = compute_paired_significance([0.8, 0.9, 0.7, 0.85, 0.95], [0.5, 0.6, 0.4, 0.55, 0.65])
+        self.assertAlmostEqual(const_diff["delta_map"], 0.3)
+
+        identical = compute_paired_significance([0.5, 0.5, 0.5], [0.5, 0.5, 0.5])
+        self.assertEqual(identical["test_status"], "identical_vectors")
+
+        small = compute_paired_significance([0.5], [0.4])
+        self.assertEqual(small["test_status"], "insufficient_samples")
+
+    def test_benchmark_provenance_and_disjoint_splits(self):
+        queries_path = os.path.join(PROJECT_ROOT, "data", "benchmark_queries.json")
+        if os.path.exists(queries_path):
+            with open(queries_path, "r", encoding="utf-8") as f:
+                queries = json.load(f)
+            val_fams = {q["family_id"] for q in queries if q.get("split") == "val"}
+            test_fams = {q["family_id"] for q in queries if q.get("split") == "test"}
+            self.assertGreater(len(val_fams), 0)
+            self.assertGreater(len(test_fams), 0)
+            self.assertEqual(len(val_fams.intersection(test_fams)), 0)
+
+
+class TestQueryAnalyzerAndClaimMapper(unittest.TestCase):
+    def test_query_analysis_detects_vague_and_missing(self):
+        res = analyze_invention_query(
+            title="Smart Bottle",
+            abstract="A smart and novel efficient bottle for tracking water.",
+        )
+        vague_terms = {v["term"] for v in res["vague_terms"]}
+        self.assertIn("smart", vague_terms)
+        self.assertIn("novel", vague_terms)
+        self.assertTrue(len(res["missing_aspects"]) >= 2)
+        self.assertTrue(len(res["alternative_terms"]) >= 1)
+        self.assertIn("drinking vessel", res["suggested_query"].lower())
+
+        empty_res = analyze_invention_query()
+        self.assertEqual(empty_res["quality_score"], 0)
+        self.assertEqual(empty_res["suggested_query"], "")
+
+    def test_extract_invention_elements(self):
+        elems = extract_invention_elements(
+            title="Solid-State Battery",
+            abstract="A lithium cell uses a ceramic sulfide separator.",
+            claims="1. A cell comprising: a silicon nanowire anode; a sulfide ceramic electrolyte; and an elastic fluoroelastomer buffer layer.",
+        )
+        self.assertGreaterEqual(len(elems), 3)
+        self.assertEqual(elems[0]["element_id"], "E1")
+        self.assertEqual(classify_element_match(0.80, 0.60), "Exact")
+        self.assertEqual(classify_element_match(0.50, 0.15), "Partial")
+        self.assertEqual(classify_element_match(0.20, 0.05), "Missing")
+
+
+class TestTrainerLeakageGuards(unittest.TestCase):
+    def test_load_and_audit_blocks_test_leakage_and_duplicates(self):
+        tmp_dir = tempfile.mkdtemp()
+        queries_path = os.path.join(tmp_dir, "queries.json")
+        pairs_path = os.path.join(tmp_dir, "pairs.json")
+
+        with open(queries_path, "w", encoding="utf-8") as f:
+            json.dump([
+                {"query_id": "Q_VAL", "query": "val query alpha", "family_id": "FAM_VAL_1", "split": "val"},
+                {"query_id": "Q_VAL_2", "query": "val query beta", "family_id": "FAM_VAL_2", "split": "val"},
+                {"query_id": "Q_TEST", "query": "secret test query", "family_id": "FAM_TEST_1", "split": "test"},
+            ], f)
+
+        with open(pairs_path, "w", encoding="utf-8") as f:
+            json.dump([
+                {"query_id": "Q_VAL", "family_id": "FAM_VAL_1", "anchor": "val query alpha", "positive": "pos doc 1", "negative": "neg doc 1"},
+                {"query_id": "Q_VAL", "family_id": "FAM_VAL_1", "anchor": "val query alpha", "positive": "pos doc 1", "negative": "neg doc 1"},  # duplicate
+                {"query_id": "Q_VAL_2", "family_id": "FAM_VAL_2", "anchor": "val query beta", "positive": "pos doc 2", "negative": "neg doc 2"},
+                {"query_id": "Q_VAL_2", "family_id": "FAM_VAL_2", "anchor": "val query beta", "positive": "same text", "negative": "same text"},  # degenerate
+                {"query_id": "Q_TEST", "family_id": "FAM_TEST_1", "anchor": "secret test query", "positive": "pos test", "negative": "neg test"},  # leakage
+            ], f)
+
+        trainer = PatentModelTrainer(output_dir=os.path.join(tmp_dir, "model"))
+        grouped, audit = trainer.load_and_audit_triplets(pairs_path, benchmark_queries_path=queries_path)
+        self.assertEqual(audit["dropped_duplicates"], 1)
+        self.assertEqual(audit["dropped_degenerate"], 1)
+        self.assertEqual(audit["dropped_test_leakage"], 1)
+        self.assertEqual(audit["retained_examples"], 2)
+
+        train_ex, val_ex = trainer._split_by_group(grouped, val_split=0.5, seed=42)
+        self.assertEqual(len(train_ex), 1)
+        self.assertEqual(len(val_ex), 1)
+        self.assertNotEqual(train_ex[0].texts[0], val_ex[0].texts[0])
+
+
+class TestHybridSearchEngineAndPipeline(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.demo_csv = os.path.join(PROJECT_ROOT, "data", "patents_demo.csv")
+        cls.tmp_cache = tempfile.mkdtemp()
+        cls.engine = HybridPatentSearch(
+            csv_path=cls.demo_csv,
+            model_name="sentence-transformers/all-MiniLM-L6-v2",
+            cache_dir=cls.tmp_cache,
+            enable_cross_encoder=False,
+        )
+
+    def test_input_validation_errors(self):
+        with self.assertRaises(FileNotFoundError):
+            HybridPatentSearch("nonexistent_file_123.csv")
+        with self.assertRaises(ValueError):
+            self.engine.search("hydration", lexical_weight=1.5)
+        with self.assertRaises(ValueError):
+            self.engine.search("hydration", retrieval_scope="invalid_scope")
+        empty_df, empty_meta = self.engine.search("   ")
+        self.assertTrue(empty_df.empty)
+        self.assertEqual(empty_meta, {})
+
+    def test_missing_metadata_not_fabricated_and_strict_filtering(self):
+        tmp_csv = os.path.join(self.tmp_cache, "minimal_meta.csv")
+        pd.DataFrame([
+            {"patent_id": "US1000001A1", "title": "Battery Separator", "abstract": "Ceramic sulfide separator."},
+            {"patent_id": "US1000001B2", "title": "Battery Separator Grant", "abstract": "Ceramic sulfide separator grant."},
+            {"patent_id": "US2000002B2", "title": "Neural Attention Core", "abstract": "Sparse attention routing."},
+        ]).to_csv(tmp_csv, index=False)
+
+        eng = HybridPatentSearch(tmp_csv, cache_dir=self.tmp_cache, enable_cross_encoder=False)
+        # Missing metadata remains empty, never fabricated as G06F / General Technology
+        self.assertTrue((eng.patents["cpc_class"] == "").all())
+        self.assertTrue((eng.patents["ipc_section"] == "").all())
+
+        # Strict CPC filter with no matches must return empty DataFrame, NOT unfiltered fallback
+        no_match_df, no_match_meta = eng.search("battery separator", cpc_filter="H01M")
+        self.assertTrue(no_match_df.empty)
+        self.assertFalse(no_match_meta["filter_matched"])
+        self.assertEqual(no_match_meta["filtered_count"], 0)
+
+        # Family deduplication collapses US1000001A1 and US1000001B2 (same family US1000001)
+        self.assertEqual(derive_patent_family_id({"patent_id": "US1000001A1"}), "US1000001")
+        dedup_df, dedup_meta = eng.search("ceramic sulfide battery separator", top_k=3, deduplicate_families=True)
+        self.assertEqual(len(dedup_df), 2)
+        self.assertEqual(dedup_meta["families_collapsed"], 1)
+
+        raw_df, raw_meta = eng.search("ceramic sulfide battery separator", top_k=3, deduplicate_families=False)
+        self.assertEqual(len(raw_df), 3)
+        self.assertEqual(raw_meta["families_collapsed"], 0)
+
+    def test_hierarchical_cpc_temporal_filtering_and_citations(self):
+        # Verify CPC hierarchy boundary matching
+        parsed = parse_cpc_hierarchy("G06N 3/08")
+        self.assertEqual(parsed["section"], "G")
+        self.assertEqual(parsed["class"], "G06")
+        self.assertEqual(parsed["subclass"], "G06N")
+        self.assertEqual(parsed["group"], "G06N3")
+        self.assertEqual(parsed["subgroup"], "G06N3/08")
+        self.assertTrue(matches_cpc_hierarchy("G06N 3/08", "G06"))
+        self.assertTrue(matches_cpc_hierarchy("G06N 3/08", "G06N"))
+        self.assertFalse(matches_cpc_hierarchy("G06F 21/72", "G06N"))
+        self.assertFalse(matches_cpc_hierarchy("A61B 5/14", "G06"))
+
+        tmp_csv = os.path.join(self.tmp_cache, "temporal_cit.csv")
+        pd.DataFrame([
+            {
+                "patent_id": "US_OLD",
+                "title": "Lithium Sulfide Cell",
+                "abstract": "Solid state electrolyte separator.",
+                "cpc_class": "H01M 10/0562",
+                "priority_date": "2019-01-10",
+                "filing_date": "2020-01-10",
+                "publication_date": "2021-07-10",
+                "cited_patents": "",
+            },
+            {
+                "patent_id": "US_MID",
+                "title": "Silicon Anode Battery",
+                "abstract": "Silicon nanowire solid electrolyte.",
+                "cpc_class": "H01M 10/0562",
+                "priority_date": "2021-05-01",
+                "filing_date": "2022-05-01",
+                "publication_date": "2023-11-01",
+                "cited_patents": "US_OLD",
+            },
+            {
+                "patent_id": "US_UNDATED",
+                "title": "Undated Solid Electrolyte",
+                "abstract": "Solid electrolyte battery composition.",
+                "cpc_class": "H01M 10/05",
+                "priority_date": "",
+                "filing_date": "",
+                "publication_date": "",
+                "cited_patents": "US_OLD",
+            },
+        ]).to_csv(tmp_csv, index=False)
+
+        eng = HybridPatentSearch(tmp_csv, cache_dir=self.tmp_cache, enable_cross_encoder=False)
+
+        # Priority/filing cutoff excludes US_MID (priority 2021-05-01) and undated US_UNDATED
+        res_p, meta_p = eng.search(
+            "solid electrolyte", top_k=5, cutoff_date="2020-12-31", date_basis="priority_or_filing", include_undated=False
+        )
+        self.assertEqual(res_p["patent_id"].tolist(), ["US_OLD"])
+        self.assertEqual(meta_p["temporal_stats"]["excluded_post_cutoff"], 1)
+        self.assertEqual(meta_p["temporal_stats"]["undated_excluded"], 1)
+
+        # Publication date cutoff excludes US_OLD too (published 2021-07-10 > 2020-12-31)
+        res_pub, meta_pub = eng.search(
+            "solid electrolyte", top_k=5, cutoff_date="2020-12-31", date_basis="publication", include_undated=False
+        )
+        self.assertTrue(res_pub.empty)
+        self.assertFalse(meta_pub["filter_matched"])
+
+        # Citation network captures direct link (US_MID -> US_OLD) and co-citation (US_MID & US_UNDATED share US_OLD)
+        cit = eng.get_citation_network(["US_OLD", "US_MID", "US_UNDATED"])
+        self.assertIn({"citing": "US_MID", "cited": "US_OLD"}, cit["direct_links"])
+        self.assertEqual(len(cit["co_citations"]), 1)
+        self.assertEqual(cit["co_citations"][0]["shared_cited_patents"], ["US_OLD"])
+
+        # Legal eligibility vs retrieval window separation
+        # US_MID (priority 2021-05-01, pub 2023-11-01) is NOT published before 2022-06-01,
+        # but IS conditionally eligible under §102(a)(2) (earlier priority than 2022-06-01).
+        res_pub_elig, _ = eng.search(
+            "solid electrolyte",
+            top_k=5,
+            target_priority_date="2022-06-01",
+            eligibility_mode="published_before_priority",
+            include_undated=False,
+        )
+        self.assertEqual(res_pub_elig["patent_id"].tolist(), ["US_OLD"])
+
+        res_filing_elig, _ = eng.search(
+            "solid electrolyte",
+            top_k=5,
+            target_priority_date="2022-06-01",
+            eligibility_mode="earlier_filing_or_published",
+            include_undated=False,
+        )
+        self.assertEqual(set(res_filing_elig["patent_id"].tolist()), {"US_OLD", "US_MID"})
+        mid_row = res_filing_elig[res_filing_elig["patent_id"] == "US_MID"].iloc[0]
+        self.assertIn("Conditional", mid_row["temporal_eligibility"])
+
+    def test_exact_cpc_mode_boost_family_sources_and_dataset_validator(self):
+        self.assertTrue(matches_cpc_hierarchy("H01M 10/0562", "H01M", match_mode="hierarchical"))
+        self.assertFalse(matches_cpc_hierarchy("H01M 10/0562", "H01M", match_mode="exact"))
+        self.assertTrue(matches_cpc_hierarchy("H01M 10/0562", "H01M 10/0562", match_mode="exact"))
+
+        fam_pri, src_pri = derive_patent_family_with_source({"patent_id": "US999", "priority_number": "PCT/US2021/001"})
+        self.assertEqual(fam_pri, "PRI:PCT/US2021/001")
+        self.assertEqual(src_pri, "priority_number")
+
+        tmp_csv = os.path.join(self.tmp_cache, "boost_test.csv")
+        pd.DataFrame([
+            {
+                "patent_id": "US_A1",
+                "title": "Rechargeable Lithium Battery Module",
+                "abstract": "Rechargeable lithium battery power circuit.",
+                "cpc_class": "H01M 10/0562",
+                "ipc_section": "H - Electricity",
+                "family_id": "FAM_1",
+                "metadata_verified": "True",
+                "filing_date": "2020-01-01",
+                "claims": "1. A rechargeable lithium battery circuit.",
+            },
+            {
+                "patent_id": "US_A2",
+                "title": "Rechargeable Lithium Battery Variant",
+                "abstract": "Rechargeable lithium battery power circuit variant.",
+                "cpc_class": "H01M 10/0562",
+                "ipc_section": "H - Electricity",
+                "family_id": "FAM_1",
+                "metadata_verified": "True",
+                "filing_date": "2020-02-01",
+                "claims": "1. A rechargeable lithium battery circuit.",
+            },
+            {
+                "patent_id": "US_B1",
+                "title": "Rechargeable Lithium Battery Pack",
+                "abstract": "Rechargeable lithium battery power circuit.",
+                "cpc_class": "G06F 1/26",
+                "ipc_section": "G - Physics & Computing",
+                "family_id": "FAM_2",
+                "metadata_verified": "True",
+                "filing_date": "2020-03-01",
+                "claims": "1. A rechargeable lithium battery circuit.",
+            },
+        ]).to_csv(tmp_csv, index=False)
+
+        audit = validate_patent_dataset(tmp_csv)
+        self.assertEqual(audit["authenticity_status"], "VERIFIED_PATENT_CORPUS")
+
+        eng = HybridPatentSearch(tmp_csv, cache_dir=self.tmp_cache, enable_cross_encoder=False)
+        res_boost, meta_boost = eng.search(
+            "rechargeable battery",
+            top_k=3,
+            cpc_boost_codes="H01M 10/0562",
+            cpc_boost_weight=0.25,
+            deduplicate_families=True,
+            max_per_family=2,
+        )
+        self.assertTrue(meta_boost["classification_boost_applied"])
+        self.assertIn(res_boost.iloc[0]["patent_id"], {"US_A1", "US_A2"})
+        self.assertEqual(res_boost.iloc[0]["family_id"], "FAM_1")
+        self.assertEqual(res_boost.iloc[2]["patent_id"], "US_B1")
+        self.assertGreater(res_boost.iloc[0]["classification_boost"], 0.2)
+        self.assertEqual(len(res_boost), 3)  # max_per_family=2 keeps both FAM_1 members + FAM_2
+
+    def test_tokenizer_aware_cross_encoder_truncation(self):
+        class FakeTokenizer:
+            model_max_length = 20
+
+            def encode(self, text, add_special_tokens=False):
+                return list(range(len(str(text).split())))
+
+            def decode(self, ids, skip_special_tokens=True):
+                return " ".join(f"tok{i}" for i in ids)
+
+        class FakeCrossEncoder:
+            max_length = 20
+            tokenizer = FakeTokenizer()
+
+        prev = self.engine._cross_encoder
+        try:
+            self.engine._cross_encoder = FakeCrossEncoder()
+            q_out, d_out = self.engine._build_cross_encoder_pair(" ".join(["q"] * 30), " ".join(["d"] * 100))
+            self.assertLessEqual(len(q_out.split()) + len(d_out.split()) + 3, 20)
+        finally:
+            self.engine._cross_encoder = prev
+
+    def test_section_aware_vs_whole_document_and_rrf(self):
+        tmp_csv = os.path.join(self.tmp_cache, "sec_test.csv")
+        pd.DataFrame([
+            {
+                "patent_id": "US001",
+                "title": "Sparse Transformer Architecture",
+                "abstract": "Dynamic routing gates partition attention blocks.",
+                "description": "Detailed hardware matrix tiles compute factorized projections.",
+                "claims": "1. A processor comprising dynamic gating logic and sparse memory blocks.",
+                "ipc_section": "G - Physics & Computing",
+                "cpc_class": "G06N",
+                "source_url": "https://patents.google.com/patent/US001/en",
+            },
+            {
+                "patent_id": "US002",
+                "title": "Solid State Lithium Cell",
+                "abstract": "Ceramic sulfide separator with silicon nanowire anode.",
+                "description": "Elastic fluoroelastomer interlayer suppresses lithium dendrites.",
+                "claims": "1. A battery comprising silicon nanowires and ceramic sulfide electrolyte.",
+                "ipc_section": "H - Electricity",
+                "cpc_class": "H01M",
+                "source_url": "https://patents.google.com/patent/US002/en",
+            },
+        ]).to_csv(tmp_csv, index=False)
+
+        eng = HybridPatentSearch(tmp_csv, cache_dir=self.tmp_cache, enable_cross_encoder=False)
+        res_sec, meta_sec = eng.search(
+            "silicon nanowires ceramic sulfide electrolyte battery",
+            top_k=2,
+            mode="hybrid_weighted",
+            retrieval_scope="section_aware",
+            section_weights={"title": 0.1, "abstract": 0.2, "description": 0.2, "claims": 0.5},
+        )
+        self.assertEqual(res_sec.iloc[0]["patent_id"], "US002")
+        for col in ("title_score", "abstract_score", "description_score", "claims_score"):
+            self.assertIn(col, res_sec.columns)
+        self.assertIn("35 U.S.C.", meta_sec["disclaimer"])
+
+        # Strict CPC filtering works cleanly
+        cpc_df, cpc_meta = eng.search("dynamic gating", cpc_filter="G06N")
+        self.assertEqual(len(cpc_df), 1)
+        self.assertEqual(cpc_df.iloc[0]["patent_id"], "US001")
+        self.assertTrue(cpc_meta["filter_matched"])
+
+        res_rrf, _ = eng.search(
+            "dynamic gating sparse memory blocks",
+            top_k=2,
+            mode="hybrid_rrf",
+            rrf_k=40,
+            rrf_lexical_weight=0.6,
+        )
+        self.assertEqual(res_rrf.iloc[0]["patent_id"], "US001")
+
+    def test_end_to_end_explainability_and_reports(self):
+        q = "connected drinking bottle capacitive fluid sensor mobile hydration reminders"
+        res_df, novelty = self.engine.search(q, top_k=3, mode="hybrid_weighted", include_section_scores=True)
+        self.assertEqual(len(res_df), 3)
+
+        elems = extract_invention_elements(
+            title="Smart Hydration Bottle",
+            abstract="A connected drinking bottle measures fluid volume with sensors and sends mobile alerts.",
+        )
+        exps = build_patent_explanations(q, elems, res_df, self.engine.model, retrieval_mode="hybrid_weighted")
+        self.assertEqual(len(exps), 3)
+        self.assertEqual(exps[0]["disclaimer"], LEGAL_DISCLAIMER)
+        self.assertTrue(len(exps[0]["reasons"]) >= 2)
+        self.assertTrue(len(exps[0]["supporting_passages"]) >= 1)
+
+        cfg = {"mode": "hybrid_weighted", "retrieval_scope": "whole_document", "lexical_weight": 0.5, "model_name": "MiniLM"}
+        md = generate_markdown_report("Smart Hydration Bottle", q, cfg, novelty, exps, elems)
+        html_out = generate_html_report("Smart Hydration Bottle", q, cfg, novelty, exps, elems)
+        json_out = generate_json_report("Smart Hydration Bottle", q, cfg, novelty, exps, elems)
+        self.assertIn("Patent Prior-Art", md)
+        self.assertIn("35 U.S.C.", html_out)
+        parsed = json.loads(json_out)
+        self.assertEqual(len(parsed["retrieved_patents"]), 3)
+
+        refined = refine_query_for_benchmark("smart hydration bottle sensor", self.engine)
+        self.assertGreater(len(refined), len("smart hydration bottle sensor"))
+
+        # Verify provenance audit runs cleanly
+        queries_path = os.path.join(PROJECT_ROOT, "data", "benchmark_queries.json")
+        if os.path.exists(queries_path):
+            with open(queries_path, "r", encoding="utf-8") as f:
+                qs = json.load(f)
+            prov = audit_benchmark_provenance(self.engine, qs, queries_path)
+            self.assertTrue(prov["is_synthetic_benchmark"])
+            self.assertEqual(prov["val_test_family_overlap"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
