@@ -1,0 +1,380 @@
+"""Script to download USPTO patent data with strict metadata provenance.
+
+Supports:
+1. PatentsView PatentSearch API v1 (`source="patentsview"`, requires `PATENTSVIEW_API_KEY`)
+2. Harvard USPTO Patent Dataset on Hugging Face (`source="hupd"`, verified metadata & claims)
+3. Hugging Face `ccdv/patent-classification` (`source="ccdv"`, abstract + IPC section label only)
+
+Guarantees:
+- Never fabricates patent IDs, claims, filing dates, assignees, inventors, CPC codes, or Google Patents URLs.
+- Records explicit provenance columns (`data_provenance`, `metadata_verified`, `is_synthetic`) and a JSON manifest.
+"""
+
+from datetime import datetime, timezone
+import html
+import json
+import os
+import re
+from typing import Dict, List, Optional
+
+import pandas as pd
+
+IPC_SECTION_MAPPING = {
+    0: ("A", "A - Human Necessities (MedTech, Agriculture, Consumer Goods)"),
+    1: ("B", "B - Performing Operations & Transporting (Automotive, Aviation, Robotics)"),
+    2: ("C", "C - Chemistry & Metallurgy (Materials, Polymers, Nanotech)"),
+    3: ("D", "D - Textiles & Paper"),
+    4: ("E", "E - Fixed Constructions (Civil Engineering, Infrastructure)"),
+    5: ("F", "F - Mechanical Engineering, Lighting, Heating, Engines"),
+    6: ("G", "G - Physics & Computing (AI, Software, Sensors, Optics)"),
+    7: ("H", "H - Electricity & Electronics (Semiconductors, 5G/6G, Circuits)"),
+    8: ("Y", "Y - Emerging Cross-Sectional Technologies (CleanTech, Quantum)"),
+}
+
+IPC_LETTER_TITLES = {letter: label for letter, label in IPC_SECTION_MAPPING.values()}
+
+
+def normalize_patent_text(text: Optional[str]) -> str:
+    """Decode HTML entities and collapse spacing artifacts in raw patent text."""
+    if text is None:
+        return ""
+    raw = str(text)
+    # Fix spaced HTML entities seen in older corpora, e.g. '&# 39 ;' -> '&#39;'
+    raw = re.sub(r"&#\s*(\d+)\s*;", r"&#\1;", raw)
+    raw = re.sub(r"&\s*([a-zA-Z]+)\s*;", r"&\1;", raw)
+    decoded = html.unescape(raw)
+    decoded = re.sub(r"\s+'\s*(s|t|re|ve|ll|d|m)\b", r"'\1", decoded, flags=re.IGNORECASE)
+    decoded = re.sub(r"\s+([,.;:!?])", r"\1", decoded)
+    decoded = re.sub(r"\s+", " ", decoded).strip()
+    return decoded
+
+
+def clean_extracted_title(text: Optional[str]) -> str:
+    """Extract a concise fallback title from the first sentence of an abstract when title is absent."""
+    cleaned = normalize_patent_text(text)
+    if not cleaned:
+        return "Untitled Patent Abstract"
+    sentences = re.split(r"[.;\n]", cleaned)
+    first = sentences[0].strip() if sentences and sentences[0].strip() else cleaned
+    title = re.sub(r"^(a|an|the)\s+", "", first, flags=re.IGNORECASE)
+    words = title.split()
+    if len(words) > 12:
+        title = " ".join(words[:12])
+    return title.title() if title else "Untitled Patent Abstract"
+
+
+def _write_provenance_manifest(out_path: str, df: pd.DataFrame, source_desc: str, source_url: str, verified: bool) -> None:
+    """Write a companion provenance JSON file next to the exported CSV."""
+    manifest = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "output_csv": out_path,
+        "record_count": int(len(df)),
+        "source": source_desc,
+        "source_url": source_url,
+        "metadata_verified": bool(verified),
+        "is_synthetic": False,
+        "field_coverage": {
+            col: round(float((df[col].astype(str).str.strip() != "").mean()), 4)
+            for col in ("patent_id", "title", "abstract", "description", "claims", "cpc_class", "ipc_section", "filing_date", "assignee", "inventor", "family_id", "source_url")
+            if col in df.columns
+        },
+    }
+    manifest_path = f"{out_path}.provenance.json"
+    with open(manifest_path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, indent=2)
+
+
+def _format_google_patent_url(pub_or_pat_id: str) -> str:
+    """Return a Google Patents URL only for verified USPTO publication/grant identifiers."""
+    clean = re.sub(r"[^A-Za-z0-9]", "", str(pub_or_pat_id or "").upper())
+    if not clean:
+        return ""
+    if clean.startswith(("US", "EP", "WO", "CN", "JP", "KR")):
+        return f"https://patents.google.com/patent/{clean}/en"
+    if clean.isdigit() and len(clean) >= 6:
+        return f"https://patents.google.com/patent/US{clean}/en"
+    return ""
+
+
+def fetch_from_patentsview(
+    n_samples: int = 250,
+    api_key: Optional[str] = None,
+    query_filter: Optional[Dict] = None,
+) -> Optional[pd.DataFrame]:
+    """Fetch verified granted USPTO patents via PatentsView PatentSearch API v1."""
+    key = api_key or os.environ.get("PATENTSVIEW_API_KEY", "").strip()
+    if not key:
+        return None
+
+    import requests
+
+    url = "https://search.patentsview.org/api/v1/patent/"
+    headers = {"X-Api-Key": key, "Content-Type": "application/json"}
+    q = query_filter or {"_gte": {"patent_date": "2020-01-01"}}
+    fields = [
+        "patent_id",
+        "patent_title",
+        "patent_abstract",
+        "patent_date",
+        "application",
+        "cpc_current",
+        "assignees",
+        "inventors",
+    ]
+    records: List[Dict] = []
+    after_cursor = None
+
+    while len(records) < n_samples:
+        batch_size = min(100, n_samples - len(records))
+        opts: Dict = {"size": batch_size}
+        if after_cursor is not None:
+            opts["after"] = after_cursor
+        payload = {"q": q, "f": fields, "o": opts}
+        resp = requests.post(url, json=payload, headers=headers, timeout=30)
+        if resp.status_code != 200:
+            raise RuntimeError(f"PatentsView API error {resp.status_code}: {resp.text[:300]}")
+        data = resp.json()
+        patents = data.get("patents") or []
+        if not patents:
+            break
+
+        for item in patents:
+            raw_pid = str(item.get("patent_id") or "").strip()
+            if not raw_pid:
+                continue
+            pat_id = raw_pid if raw_pid.upper().startswith("US") else f"US{raw_pid}"
+            cpcs = item.get("cpc_current") or []
+            cpc_code = ""
+            ipc_section = ""
+            if isinstance(cpcs, list) and cpcs:
+                first_cpc = cpcs[0] if isinstance(cpcs[0], dict) else {}
+                cpc_code = str(
+                    first_cpc.get("cpc_subgroup_id")
+                    or first_cpc.get("cpc_group_id")
+                    or first_cpc.get("cpc_subclass_id")
+                    or ""
+                ).strip()
+                sec_letter = str(first_cpc.get("cpc_section_id") or (cpc_code[:1] if cpc_code else "")).upper()
+                ipc_section = IPC_LETTER_TITLES.get(sec_letter, sec_letter)
+
+            assignees = item.get("assignees") or []
+            assignee_str = "; ".join(
+                str(a.get("assignee_organization") or f"{a.get('assignee_individual_name_first', '')} {a.get('assignee_individual_name_last', '')}").strip()
+                for a in assignees
+                if isinstance(a, dict)
+            ).strip("; ")
+
+            inventors = item.get("inventors") or []
+            inventor_str = "; ".join(
+                f"{inv.get('inventor_name_first', '')} {inv.get('inventor_name_last', '')}".strip()
+                for inv in inventors
+                if isinstance(inv, dict)
+            ).strip("; ")
+
+            apps = item.get("application") or []
+            app_id = ""
+            filing_date = str(item.get("patent_date") or "").strip()
+            if isinstance(apps, list) and apps and isinstance(apps[0], dict):
+                app_id = str(apps[0].get("application_id") or "").strip()
+                if apps[0].get("filing_date"):
+                    filing_date = str(apps[0]["filing_date"]).strip()
+
+            records.append({
+                "patent_id": pat_id,
+                "title": normalize_patent_text(item.get("patent_title")),
+                "abstract": normalize_patent_text(item.get("patent_abstract")),
+                "description": "",
+                "claims": "",
+                "cpc_class": cpc_code,
+                "ipc_section": ipc_section,
+                "filing_date": filing_date,
+                "assignee": assignee_str,
+                "inventor": inventor_str,
+                "family_id": app_id or pat_id,
+                "source_url": _format_google_patent_url(pat_id),
+                "data_provenance": "uspto:patentsview_v1",
+                "metadata_verified": True,
+                "is_synthetic": False,
+            })
+
+        after_cursor = patents[-1].get("patent_id")
+        if not after_cursor or len(patents) < batch_size:
+            break
+
+    return pd.DataFrame(records) if records else None
+
+
+def fetch_from_hupd(n_samples: int = 500, split: str = "validation") -> Optional[pd.DataFrame]:
+    """Stream verified USPTO patent application records from Harvard USPTO Patent Dataset (HUPD/hupd)."""
+    from datasets import load_dataset
+
+    ds = load_dataset("HUPD/hupd", name="sample", split=split, streaming=True)
+    records: List[Dict] = []
+
+    for row in ds:
+        if len(records) >= n_samples:
+            break
+        pub_num = str(row.get("patent_number") or row.get("publication_number") or "").strip()
+        app_num = str(row.get("application_number") or "").strip()
+        pat_id = pub_num or app_num
+        if not pat_id:
+            continue
+
+        cpc_code = str(row.get("main_cpc_label") or "").strip()
+        if not cpc_code and isinstance(row.get("cpc_labels"), list) and row["cpc_labels"]:
+            cpc_code = str(row["cpc_labels"][0]).strip()
+        ipcr_code = str(row.get("main_ipcr_label") or "").strip()
+        sec_letter = (cpc_code[:1] or ipcr_code[:1]).upper()
+        ipc_section = IPC_LETTER_TITLES.get(sec_letter, sec_letter)
+
+        inventors = row.get("inventor_list") or []
+        inventor_names: List[str] = []
+        if isinstance(inventors, list):
+            for inv in inventors:
+                if isinstance(inv, dict):
+                    full = " ".join(
+                        str(inv.get(k) or "").strip()
+                        for k in ("inventor_name_first", "inventor_name_last")
+                        if inv.get(k)
+                    ).strip()
+                    if full:
+                        inventor_names.append(full)
+                elif str(inv).strip():
+                    inventor_names.append(str(inv).strip())
+
+        desc_parts = [
+            normalize_patent_text(row.get("background")),
+            normalize_patent_text(row.get("summary")),
+            normalize_patent_text(row.get("full_description")),
+        ]
+        description = " ".join(p for p in desc_parts if p)[:4000]
+
+        records.append({
+            "patent_id": pat_id,
+            "title": normalize_patent_text(row.get("title")),
+            "abstract": normalize_patent_text(row.get("abstract")),
+            "description": description,
+            "claims": normalize_patent_text(row.get("claims")),
+            "cpc_class": cpc_code,
+            "ipc_section": ipc_section,
+            "filing_date": str(row.get("filing_date") or "").strip(),
+            "assignee": "",
+            "inventor": "; ".join(inventor_names),
+            "family_id": app_num or pat_id,
+            "source_url": _format_google_patent_url(pub_num),
+            "data_provenance": "hf:HUPD/hupd",
+            "metadata_verified": True,
+            "is_synthetic": False,
+        })
+
+    return pd.DataFrame(records) if records else None
+
+
+def fetch_from_ccdv_abstracts(n_samples: int = 1000) -> Optional[pd.DataFrame]:
+    """Fetch real patent abstracts & IPC section labels from ccdv/patent-classification without fabricating metadata."""
+    url = "https://huggingface.co/datasets/ccdv/patent-classification/resolve/main/abstract/validation-00000-of-00001.parquet"
+    df = pd.read_parquet(url)
+    print(f"Downloaded raw ccdv/patent-classification dataset with {len(df)} records.")
+
+    df = df.reset_index(drop=False).rename(columns={"index": "source_row_idx"})
+    if n_samples and n_samples < len(df):
+        df = df.sample(n=n_samples, random_state=42).reset_index(drop=True)
+
+    records: List[Dict] = []
+    for _, row in df.iterrows():
+        raw_text = normalize_patent_text(row.get("text"))
+        if not raw_text:
+            continue
+        label = int(row["label"])
+        src_idx = int(row["source_row_idx"])
+        _, ipc_section = IPC_SECTION_MAPPING.get(label, ("", ""))
+
+        # Preserve honest internal dataset ID; do not invent fake US patent numbers, claims, dates, or assignees.
+        record_id = f"CCDV-VAL-{src_idx:05d}"
+        records.append({
+            "patent_id": record_id,
+            "title": clean_extracted_title(raw_text),
+            "abstract": raw_text[0].upper() + raw_text[1:] if len(raw_text) > 1 else raw_text.upper(),
+            "description": "",
+            "claims": "",
+            "cpc_class": "",
+            "ipc_section": ipc_section,
+            "filing_date": "",
+            "assignee": "",
+            "inventor": "",
+            "family_id": "",
+            "source_url": "https://huggingface.co/datasets/ccdv/patent-classification",
+            "data_provenance": "hf:ccdv/patent-classification (abstract+ipc_label_only; bibliographic_fields_absent)",
+            "metadata_verified": False,
+            "is_synthetic": False,
+        })
+
+    return pd.DataFrame(records) if records else None
+
+
+def download_and_format(
+    n_samples: int = 1000,
+    out_path: str = "data/uspto_patents_large.csv",
+    source: str = "auto",
+    api_key: Optional[str] = None,
+) -> Optional[pd.DataFrame]:
+    """Download USPTO patent records from the highest-provenance available source.
+
+    Order when `source="auto"`:
+    1. PatentsView API v1 (if `api_key` or `PATENTSVIEW_API_KEY` is configured)
+    2. Hugging Face `HUPD/hupd` (full USPTO application metadata & claims)
+    3. Hugging Face `ccdv/patent-classification` (abstract + IPC section only; no fabricated fields)
+    """
+    out_df: Optional[pd.DataFrame] = None
+    used_source = ""
+    source_url = ""
+    verified = False
+
+    if source in ("auto", "patentsview"):
+        try:
+            out_df = fetch_from_patentsview(n_samples=n_samples, api_key=api_key)
+            if out_df is not None and not out_df.empty:
+                used_source = "uspto:patentsview_v1"
+                source_url = "https://search.patentsview.org/api/v1/patent/"
+                verified = True
+        except Exception as exc:
+            print(f"PatentsView fetch skipped/failed: {exc}")
+            if source == "patentsview":
+                return None
+
+    if out_df is None and source in ("auto", "hupd"):
+        try:
+            out_df = fetch_from_hupd(n_samples=n_samples)
+            if out_df is not None and not out_df.empty:
+                used_source = "hf:HUPD/hupd"
+                source_url = "https://huggingface.co/datasets/HUPD/hupd"
+                verified = True
+        except Exception as exc:
+            print(f"HUPD fetch skipped/failed: {exc}")
+            if source == "hupd":
+                return None
+
+    if out_df is None and source in ("auto", "ccdv"):
+        try:
+            out_df = fetch_from_ccdv_abstracts(n_samples=n_samples)
+            if out_df is not None and not out_df.empty:
+                used_source = "hf:ccdv/patent-classification"
+                source_url = "https://huggingface.co/datasets/ccdv/patent-classification"
+                verified = False
+        except Exception as exc:
+            print(f"ccdv/patent-classification download error: {exc}")
+            return None
+
+    if out_df is None or out_df.empty:
+        print("No patent records could be retrieved.")
+        return None
+
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    out_df.to_csv(out_path, index=False)
+    _write_provenance_manifest(out_path, out_df, used_source, source_url, verified)
+    print(f"Saved {len(out_df)} patent records ({used_source}, metadata_verified={verified}) to {out_path}")
+    return out_df
+
+
+if __name__ == "__main__":
+    download_and_format(1000, "data/uspto_patents_large.csv", source="auto")

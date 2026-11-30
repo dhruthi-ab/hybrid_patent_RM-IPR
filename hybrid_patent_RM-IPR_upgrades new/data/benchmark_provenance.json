@@ -1,0 +1,57 @@
+{
+  "generated_at_utc": "2026-11-30T17:54:58.642957+00:00",
+  "is_synthetic": true,
+  "metadata_verified": false,
+  "warning": "SYNTHETIC DEMONSTRATION BENCHMARK: Records, queries, and qrels are authored/programmatic demonstration artifacts and MUST NOT be reported as verified real-world USPTO retrieval evidence.",
+  "corpus_summary": {
+    "total_records": 350,
+    "seed_records": 27,
+    "programmatic_variants": 323,
+    "unique_families": 27
+  },
+  "query_summary": {
+    "total_queries": 52,
+    "val_queries": 21,
+    "test_queries": 31,
+    "val_families": [
+      "FAM:US10872291B2",
+      "FAM:US10920743B2",
+      "FAM:US11028003B2",
+      "FAM:US11048261B2",
+      "FAM:US11082103B2",
+      "FAM:US11183719B2",
+      "FAM:US11200492B1",
+      "FAM:US11229699B2",
+      "FAM:US11497426B2",
+      "FAM:US11552973B2",
+      "FAM:US11575089B2"
+    ],
+    "test_families": [
+      "FAM:US10842404B2",
+      "FAM:US10985412B2",
+      "FAM:US11165565B2",
+      "FAM:US11193504B2",
+      "FAM:US11273551B2",
+      "FAM:US11311239B2",
+      "FAM:US11343007B2",
+      "FAM:US11385652B2",
+      "FAM:US11394208B2",
+      "FAM:US11420165B2",
+      "FAM:US11481630B2",
+      "FAM:US11593674B2",
+      "FAM:US11623350B2",
+      "FAM:US11687799B1",
+      "FAM:US11695462B2",
+      "FAM:US11710977B2"
+    ],
+    "val_test_family_overlap": 0,
+    "relevance_label_origin": "synthetic_programmatic_family_match"
+  },
+  "training_pairs_summary": {
+    "total_triplets": 63,
+    "source_splits": [
+      "train_from_val"
+    ],
+    "test_family_leakage_count": 0
+  }
+}
