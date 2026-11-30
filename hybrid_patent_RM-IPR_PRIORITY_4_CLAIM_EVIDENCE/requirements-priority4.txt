@@ -1,0 +1,4 @@
+# Add-on dependencies; do not replace the existing requirements.txt
+numpy>=1.24
+pandas>=2.0
+sentence-transformers>=3.0
