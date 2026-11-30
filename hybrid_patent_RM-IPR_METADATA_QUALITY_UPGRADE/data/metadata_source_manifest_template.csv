@@ -1,0 +1,2 @@
+source_dataset,source_provider,source_url,retrieval_date_utc,file_sha256,notes
+PatentsView export,USPTO PatentsView,https://www.uspto.gov/ip-policy/economic-research/patentsview/data,,,Replace this row with the exact file and retrieval timestamp used.
