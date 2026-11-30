@@ -1,0 +1,35 @@
+--- a/app.py
++++ b/app.py
+@@
+-            st.caption("Clause-by-clause anticipation analysis decomposing Claim 1 against primary prior-art disclosure.")
++            st.caption("Experimental semantic claim-to-passage comparison. Similarity is not a legal finding of anticipation, obviousness, or novelty.")
+@@
+-                    st.markdown(
+-                        f"""<div style="background: rgba(30, 41, 59, 0.7); border-left: 4px solid {b_color}; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; border-top: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05);">
+-                            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+-                                <span style="font-weight: 600; color: #f1f5f9; font-size: 0.95rem;">Limitation {lim['index']}: {lim['limitation_text']}</span>
+-                                <span style="background: {b_color}22; color: {b_color}; border: 1px solid {b_color}66; padding: 2px 10px; border-radius: 6px; font-weight: 600; font-size: 0.82rem;">
+-                                    {lim['status']} (Sim: {lim['similarity_score']:.3f})
+-                                </span>
+-                            </div>
+-                            <div style="font-size: 0.85rem; color: #94a3b8; margin-top: 6px;">
+-                                <strong style="color: #cbd5e1;">Prior-Art Excerpt:</strong> <em>"{lim['prior_art_excerpt']}"</em>
+-                            </div>
+-                        </div>""",
+-                        unsafe_allow_html=True
+-                    )
++                    st.markdown(f"**Limitation {lim['index']}**")
++                    st.write(lim["limitation_text"])
++                    st.caption(f"{lim['status']} — semantic similarity: {lim['similarity_score']:.3f}")
++                    st.write("Retrieved passage:")
++                    st.code(lim["prior_art_excerpt"], language="text")
+@@
+-            user_path = f"data/custom_{uploaded_file.name}"
++            # Never use an untrusted uploaded filename as a filesystem path.
++            import uuid
++            os.makedirs("data/custom_uploads", exist_ok=True)
++            user_path = os.path.join("data", "custom_uploads", f"{uuid.uuid4().hex}.csv")
+@@
+-            st.success(f"Successfully ingested {len(user_df)} custom patent records into {user_path}")
++            st.success(f"Saved {len(user_df)} uploaded records to a server-generated filename: {user_path}")
++            st.warning("Upload does not establish patent authenticity. Validate provenance and schema before using this corpus for research.")

@@ -1,0 +1,16 @@
+{
+  "package": "Hybrid Patent Retrieval - Research Integrity Upgrade",
+  "generated_files": [
+    "data_quality.py",
+    "trainer.py",
+    "evaluator.py",
+    "download_uspto.py",
+    "create_benchmark_data.py",
+    "README_UPGRADE.md",
+    "requirements-upgrade.txt",
+    "tests/test_data_quality.py",
+    "patches/app_security_and_wording.patch",
+    "patches/search_engine_changes.md"
+  ],
+  "important": "This is a code upgrade pack; no GitHub repository was modified and no patent data authenticity is asserted."
+}
