@@ -1,0 +1,21 @@
+Collection_Size,Collection_Origin,Index_Build_ms,Embedding_Memory_MB,Retrieval_Mode,Mean_Latency_ms,P50_Latency_ms,P95_Latency_ms,Throughput_QPS
+350,authentic_slice_350,75691.3,0.51,BM25 (Lexical),90.04,94.59,101.12,11.11
+350,authentic_slice_350,75691.3,0.51,Dense SBERT,36.49,33.93,49.65,27.41
+350,authentic_slice_350,75691.3,0.51,Hybrid Convex,31.56,31.53,35.09,31.68
+350,authentic_slice_350,75691.3,0.51,Hybrid RRF,30.58,30.47,41.52,32.7
+350,authentic_slice_350,75691.3,0.51,"Cross-Encoder (Adaptive M<=12, batch=32)",1666.37,1718.08,1823.75,0.6
+1000,authentic_slice_1000,123088.7,1.46,BM25 (Lexical),49.69,51.68,67.44,20.13
+1000,authentic_slice_1000,123088.7,1.46,Dense SBERT,35.81,36.6,43.71,27.93
+1000,authentic_slice_1000,123088.7,1.46,Hybrid Convex,33.52,34.81,38.41,29.84
+1000,authentic_slice_1000,123088.7,1.46,Hybrid RRF,29.28,28.71,37.69,34.15
+1000,authentic_slice_1000,123088.7,1.46,"Cross-Encoder (Adaptive M<=12, batch=32)",1068.1,1127.04,1183.62,0.94
+2500,scaled_from_1000_base,260991.8,3.66,BM25 (Lexical),52.79,47.08,77.35,18.94
+2500,scaled_from_1000_base,260991.8,3.66,Dense SBERT,25.98,25.75,31.5,38.5
+2500,scaled_from_1000_base,260991.8,3.66,Hybrid Convex,18.53,18.52,19.2,53.97
+2500,scaled_from_1000_base,260991.8,3.66,Hybrid RRF,18.21,18.24,19.26,54.91
+2500,scaled_from_1000_base,260991.8,3.66,"Cross-Encoder (Adaptive M<=12, batch=32)",812.59,793.0,981.12,1.23
+5000,scaled_from_1000_base,553098.3,7.32,BM25 (Lexical),98.79,93.55,151.34,10.12
+5000,scaled_from_1000_base,553098.3,7.32,Dense SBERT,34.28,34.37,40.37,29.17
+5000,scaled_from_1000_base,553098.3,7.32,Hybrid Convex,29.51,29.7,30.81,33.89
+5000,scaled_from_1000_base,553098.3,7.32,Hybrid RRF,30.02,30.42,31.91,33.31
+5000,scaled_from_1000_base,553098.3,7.32,"Cross-Encoder (Adaptive M<=12, batch=32)",985.63,861.79,1672.7,1.01

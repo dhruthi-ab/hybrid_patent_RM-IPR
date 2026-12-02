@@ -1,0 +1,55 @@
+{
+  "run_id": "authentic_corpus_isolated",
+  "generated_at_utc": "2026-12-02T11:04:52.728441+00:00",
+  "seed": 42,
+  "git_commit": "cc7d2e2",
+  "environment": {
+    "python_version": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.1",
+      "scipy": "1.18.1",
+      "sklearn": "1.9.1",
+      "torch": "2.15.0+cpu",
+      "sentence_transformers": "6.2.0",
+      "rank_bm25": "unknown"
+    }
+  },
+  "experiment_config": {
+    "corpus_path": "data/patents_authentic_ccdv.csv",
+    "queries_path": "data/real_benchmark_queries.json",
+    "qrels_path": "data/human_qrels_real_benchmark.json",
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "seed": 42
+  },
+  "dataset_versions": {
+    "data/patents_authentic_ccdv.csv": {
+      "exists": true,
+      "sha256": "a547d138af1751b6a14895d5ba170a015163f75dd62ebe98b8f42d9d98c4da5b",
+      "size_bytes": 996356
+    },
+    "data/real_benchmark_queries.json": {
+      "exists": true,
+      "sha256": "0280f1654b16db598d4ae53b3733a2824a90f6c19187fcd9547a30157c9cd5a2",
+      "size_bytes": 3951
+    },
+    "data/human_qrels_real_benchmark.json": {
+      "exists": true,
+      "sha256": "c0408f2ffab50a5db57371e5264744bb8c6f8640b8c172efa871f6b1105774e7",
+      "size_bytes": 20868
+    }
+  },
+  "output_artifacts_sha256": {
+    "results/authentic_corpus\\authentic_alpha_sweep.csv": "9c5924cc3b9a317df76a2e142d83c1d24d8a84e4d0e638a7a3b2fce51e4e1bd6",
+    "results/authentic_corpus\\authentic_summary.csv": "6a34d1fb67d0ede0f24747f020920337d29d5c3da567eb0dae31fa848ab0b1f8",
+    "results/authentic_corpus\\authentic_pairwise.csv": "db5e1980656599ed40b465032e06687622916de0903815f1ab155ce78c19c1a6",
+    "results/authentic_corpus\\authentic_cross_domain.csv": "7b86fd30221d7c78c101d38a20904db846df2cba951e9edffa4d0abf081d902d",
+    "results/authentic_corpus\\authentic_provenance.json": "d6004c42cfb62057580d9bc19deb15f32e20503835a077f7a952ad0fa48103e7"
+  },
+  "metrics_summary": {
+    "best_alpha": 0.1,
+    "corpus_records": 1000,
+    "test_queries": 6
+  }
+}

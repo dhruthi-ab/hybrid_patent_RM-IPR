@@ -1,0 +1,13 @@
+Domain Partition,Queries,Method,MAP,MRR,P@5,P@10,Recall@10,Recall@50,nDCG@10,Avg Latency (ms)
+Same-Domain (Seen CPCs),24,BM25 (Lexical),0.591,0.9087,0.4,0.5042,0.7202,1.0,0.6503,9.65
+Same-Domain (Seen CPCs),24,SBERT (Dense),0.6955,0.9514,0.6083,0.5708,0.8155,1.0,0.7666,9.54
+Same-Domain (Seen CPCs),24,Hybrid Convex (a=0.6),0.6884,0.9514,0.5917,0.5667,0.8095,1.0,0.7593,10.81
+Same-Domain (Seen CPCs),24,Hybrid RRF (k=60),0.8988,1.0,0.875,0.6792,0.9702,1.0,0.9502,11.57
+Same-Domain (Seen CPCs),24,Section-Aware Hybrid (a=0.6),0.6716,0.8972,0.55,0.5833,0.8333,1.0,0.7553,18.4
+Same-Domain (Seen CPCs),24,Cross-Encoder Re-Rank,0.6627,0.9722,0.5583,0.5542,0.7917,1.0,0.7388,147.67
+"Cross-Domain (Unseen CPCs: A, C, F)",13,BM25 (Lexical),0.7122,1.0,0.6154,0.5923,0.8462,1.0,0.7883,12.62
+"Cross-Domain (Unseen CPCs: A, C, F)",13,SBERT (Dense),0.6636,1.0,0.5846,0.5615,0.8022,1.0,0.7421,13.04
+"Cross-Domain (Unseen CPCs: A, C, F)",13,Hybrid Convex (a=0.6),0.6642,0.9487,0.5692,0.5615,0.8022,1.0,0.7374,11.69
+"Cross-Domain (Unseen CPCs: A, C, F)",13,Hybrid RRF (k=60),0.8908,1.0,0.8308,0.6769,0.967,1.0,0.9454,11.87
+"Cross-Domain (Unseen CPCs: A, C, F)",13,Section-Aware Hybrid (a=0.6),0.6471,0.9487,0.5077,0.5923,0.8462,1.0,0.7545,21.83
+"Cross-Domain (Unseen CPCs: A, C, F)",13,Cross-Encoder Re-Rank,0.635,1.0,0.5231,0.5308,0.7582,1.0,0.708,886.24

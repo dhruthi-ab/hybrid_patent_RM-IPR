@@ -1,0 +1,9 @@
+Domain_Group,Queries,Method,MAP,MRR,Recall@10,Graded_nDCG@10
+Other Tech Domains (A/B/C/F/Y),4,BM25,0.797,1.0,0.8333,0.7956
+Other Tech Domains (A/B/C/F/Y),4,SBERT,0.7931,1.0,0.9167,0.8163
+Other Tech Domains (A/B/C/F/Y),4,Hybrid Convex (a=0.1),0.8958,1.0,0.9167,0.8667
+Other Tech Domains (A/B/C/F/Y),4,Hybrid RRF,0.8413,1.0,0.9167,0.8404
+Seen-Type Computing/Elec (G/H),6,BM25,0.8238,1.0,0.8889,0.8703
+Seen-Type Computing/Elec (G/H),6,SBERT,0.8247,1.0,0.9444,0.8783
+Seen-Type Computing/Elec (G/H),6,Hybrid Convex (a=0.1),0.8798,1.0,0.8889,0.8904
+Seen-Type Computing/Elec (G/H),6,Hybrid RRF,0.8846,1.0,0.9444,0.9139
