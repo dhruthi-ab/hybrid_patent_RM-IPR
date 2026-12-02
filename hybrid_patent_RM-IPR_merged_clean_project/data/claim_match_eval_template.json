@@ -1,0 +1,16 @@
+{
+  "description": "Starter template for manually labeled claim-element vs patent-passage pairs used by ClaimConfidenceCalibrator and evaluate_claim_thresholds.",
+  "is_template": true,
+  "label_schema": ["Exact", "Partial", "Missing"],
+  "examples": [
+    {"semantic_similarity": 0.85, "keyword_overlap": 0.72, "label": "Exact", "notes": "All structural limitations matched"},
+    {"semantic_similarity": 0.74, "keyword_overlap": 0.55, "label": "Exact", "notes": "Equivalent functional wording"},
+    {"semantic_similarity": 0.69, "keyword_overlap": 0.45, "label": "Exact", "notes": "Direct element coverage"},
+    {"semantic_similarity": 0.58, "keyword_overlap": 0.30, "label": "Partial", "notes": "Shares subsystem without threshold parameter"},
+    {"semantic_similarity": 0.50, "keyword_overlap": 0.25, "label": "Partial", "notes": "Broader generic component"},
+    {"semantic_similarity": 0.44, "keyword_overlap": 0.18, "label": "Partial", "notes": "Weak functional overlap"},
+    {"semantic_similarity": 0.30, "keyword_overlap": 0.08, "label": "Missing", "notes": "Different domain"},
+    {"semantic_similarity": 0.22, "keyword_overlap": 0.05, "label": "Missing", "notes": "Unrelated mechanism"},
+    {"semantic_similarity": 0.15, "keyword_overlap": 0.00, "label": "Missing", "notes": "No technical overlap"}
+  ]
+}

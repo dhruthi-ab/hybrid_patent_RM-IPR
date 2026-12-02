@@ -1,0 +1,1092 @@
+{
+  "dataset_name": "Expanded Element-Disjoint Claim-Mapping Validation Dataset (120 Pairs)",
+  "version": "3.0",
+  "label_schema": [
+    "Exact",
+    "Partial",
+    "Missing"
+  ],
+  "annotation_guidelines": "Exact: passage discloses all core structural/functional limitations of the claim element. Partial: passage shares subsystem/material/concept but omits key qualifier, parameter, or mechanism. Missing: unrelated domain or non-overlapping technical mechanism.",
+  "examples": [
+    {
+      "pair_id": "CM_01",
+      "domain": "Batteries (H01M)",
+      "section": "Claims",
+      "element_text": "a silicon nanowire anode coated with a solid ceramic sulfide electrolyte layer",
+      "passage_text": "1. A secondary battery cell comprising a silicon nanowire anode coated with a solid ceramic sulfide electrolyte layer.",
+      "label": "Exact",
+      "rationale": "Identical structural material and layer interface limitations."
+    },
+    {
+      "pair_id": "CM_02",
+      "domain": "Batteries (H01M)",
+      "section": "Description",
+      "element_text": "an elastic fluoroelastomer buffer interlayer configured to suppress lithium dendrite growth",
+      "passage_text": "An elastic fluoroelastomer buffer interlayer is disposed between the separator and anode to suppress lithium dendrite propagation during high-rate cycling.",
+      "label": "Exact",
+      "rationale": "Discloses exact polymer buffer interlayer and dendrite-suppression function."
+    },
+    {
+      "pair_id": "CM_03",
+      "domain": "AI / Computing (G06N)",
+      "section": "Claims",
+      "element_text": "a dynamic token routing gate assigning query-key-value attention weights across sparse memory blocks",
+      "passage_text": "A neural accelerator including a dynamic token routing gate that assigns query-key-value attention weights across sparse memory blocks.",
+      "label": "Exact",
+      "rationale": "Full functional and architectural coverage of routing gate and sparse blocks."
+    },
+    {
+      "pair_id": "CM_04",
+      "domain": "MedTech (A61B)",
+      "section": "Claims",
+      "element_text": "a transcutaneous near-infrared spectrometer measuring blood glucose concentration without skin puncture",
+      "passage_text": "A non-invasive diagnostic sensor using a transcutaneous near-infrared spectrometer to measure blood glucose concentration without puncturing skin.",
+      "label": "Exact",
+      "rationale": "Non-invasive transcutaneous NIR blood glucose sensing matches every limitation."
+    },
+    {
+      "pair_id": "CM_05",
+      "domain": "Telecom (H04W)",
+      "section": "Claims",
+      "element_text": "a phased-array millimeter-wave transceiver executing adaptive beamforming channel estimation",
+      "passage_text": "A wireless terminal comprising a phased-array millimeter-wave transceiver configured for adaptive beamforming and real-time channel estimation.",
+      "label": "Exact",
+      "rationale": "All RF phased-array and adaptive beamforming channel estimation limitations present."
+    },
+    {
+      "pair_id": "CM_06",
+      "domain": "CleanTech (Y02)",
+      "section": "Claims",
+      "element_text": "an amine-functionalized sorbent contactor capturing carbon dioxide from flue gas exhaust",
+      "passage_text": "An exhaust scrubber having an amine-functionalized sorbent contactor positioned to capture carbon dioxide from industrial flue gas exhaust.",
+      "label": "Exact",
+      "rationale": "Matches amine sorbent contactor and CO2 capture from flue gas."
+    },
+    {
+      "pair_id": "CM_07",
+      "domain": "Semiconductors (H01L)",
+      "section": "Description",
+      "element_text": "differential-thickness gate oxide grown over amorphized and non-amorphized silicon regions",
+      "passage_text": "Gate oxide layers of differing thickness are thermally grown across amorphized and non-amorphized silicon substrate regions.",
+      "label": "Exact",
+      "rationale": "Discloses differential gate oxide growth on amorphized vs non-amorphized silicon."
+    },
+    {
+      "pair_id": "CM_08",
+      "domain": "Optics / Networks (H04B)",
+      "section": "Claims",
+      "element_text": "monitoring units in passive optical network branches applying predefined response time delays",
+      "passage_text": "A passive optical network monitor wherein branch monitoring units apply predefined response time delays after receiving a wake-up signal.",
+      "label": "Exact",
+      "rationale": "Matches PON branch monitoring units and predefined response delay limitation."
+    },
+    {
+      "pair_id": "CM_09",
+      "domain": "Security (H04L)",
+      "section": "Claims",
+      "element_text": "single-pass block encryption embedding differential message integrity checks inside ciphertext blocks",
+      "passage_text": "A single-pass block encryption circuit that embeds pair-wise differentially uniform message integrity check values directly inside ciphertext blocks.",
+      "label": "Exact",
+      "rationale": "Direct match on single-pass encryption with embedded ciphertext integrity check."
+    },
+    {
+      "pair_id": "CM_10",
+      "domain": "Robotics (B25J)",
+      "section": "Claims",
+      "element_text": "articulated robotic gripper fingers with tactile force feedback actuators",
+      "passage_text": "An end-effector having articulated robotic gripper fingers coupled to tactile force feedback actuators for compliant object grasping.",
+      "label": "Exact",
+      "rationale": "Discloses articulated gripper fingers and tactile force feedback actuators."
+    },
+    {
+      "pair_id": "CM_11",
+      "domain": "Automotive (B60W)",
+      "section": "Claims",
+      "element_text": "solid-state LiDAR 3D point cloud fusion with stereoscopic optical camera frames",
+      "passage_text": "An autonomous perception module fusing solid-state LiDAR 3D point clouds with stereoscopic optical camera image frames.",
+      "label": "Exact",
+      "rationale": "Matches solid-state LiDAR point cloud and stereo camera sensor fusion."
+    },
+    {
+      "pair_id": "CM_12",
+      "domain": "Quantum / Crypto (G06F)",
+      "section": "Claims",
+      "element_text": "hardware cryptographic accelerator performing modular arithmetic for post-quantum lattice key encapsulation",
+      "passage_text": "An integrated circuit cryptographic accelerator executing modular arithmetic operations for post-quantum lattice key encapsulation.",
+      "label": "Exact",
+      "rationale": "Matches hardware modular arithmetic accelerator for lattice KEM."
+    },
+    {
+      "pair_id": "CM_13",
+      "domain": "Materials (C08G)",
+      "section": "Claims",
+      "element_text": "water-dispersion polyurethane resin emulsion adhesive with reduced hand tackiness",
+      "passage_text": "An aqueous adhesive composition comprising a water-dispersion polyurethane resin emulsion formulated for clean release and reduced tackiness on skin.",
+      "label": "Exact",
+      "rationale": "Matches aqueous water-dispersion polyurethane emulsion adhesive and low tackiness."
+    },
+    {
+      "pair_id": "CM_14",
+      "domain": "Aerospace / Fuel Cell (H01M)",
+      "section": "Description",
+      "element_text": "a fuel cell cathode coated with an oxygen-permeable liquid fuel barrier film",
+      "passage_text": "A direct methanol fuel cell cathode covered with a crosslinked porphyrin film acting as a liquid fuel barrier permeable to oxygen.",
+      "label": "Exact",
+      "rationale": "Matches cathode coated with oxygen-permeable liquid fuel barrier film."
+    },
+    {
+      "pair_id": "CM_15",
+      "domain": "Energy Storage (H02J)",
+      "section": "Claims",
+      "element_text": "bidirectional power inverter managing vehicle-to-grid traction battery charging",
+      "passage_text": "A vehicle charging circuit incorporating a bidirectional power inverter that regulates traction battery charging and vehicle-to-grid discharge.",
+      "label": "Exact",
+      "rationale": "Matches bidirectional inverter and V2G traction battery charging."
+    },
+    {
+      "pair_id": "CM_16",
+      "domain": "Batteries (H01M)",
+      "section": "Abstract",
+      "element_text": "a silicon nanowire anode coated with a solid ceramic sulfide electrolyte layer",
+      "passage_text": "A lithium-ion battery uses a carbon-silicon composite anode and a liquid carbonate electrolyte with a porous polymer separator.",
+      "label": "Partial",
+      "rationale": "Shares silicon-based battery anode concept, but uses liquid electrolyte/polymer separator instead of ceramic sulfide solid layer."
+    },
+    {
+      "pair_id": "CM_17",
+      "domain": "Batteries (H01M)",
+      "section": "Claims",
+      "element_text": "an elastic fluoroelastomer buffer interlayer configured to suppress lithium dendrite growth",
+      "passage_text": "A battery separator coated with a rigid alumina ceramic layer to improve thermal stability during cycling.",
+      "label": "Partial",
+      "rationale": "Addresses battery interlayer coating, but uses rigid ceramic for thermal stability rather than elastic fluoroelastomer for dendrites."
+    },
+    {
+      "pair_id": "CM_18",
+      "domain": "AI / Computing (G06N)",
+      "section": "Abstract",
+      "element_text": "a dynamic token routing gate assigning query-key-value attention weights across sparse memory blocks",
+      "passage_text": "A transformer language model computes dense multi-head self-attention across all sequence tokens stored in unified DRAM.",
+      "label": "Partial",
+      "rationale": "Shares transformer self-attention mechanism, but lacks dynamic routing gate and sparse memory blocks."
+    },
+    {
+      "pair_id": "CM_19",
+      "domain": "MedTech (A61B)",
+      "section": "Description",
+      "element_text": "a transcutaneous near-infrared spectrometer measuring blood glucose concentration without skin puncture",
+      "passage_text": "A wearable optical pulse oximeter shines red and infrared LEDs through a fingertip to estimate blood oxygen saturation.",
+      "label": "Partial",
+      "rationale": "Non-invasive transcutaneous infrared optical blood sensing, but measures oxygen saturation rather than glucose concentration."
+    },
+    {
+      "pair_id": "CM_20",
+      "domain": "Telecom (H04W)",
+      "section": "Abstract",
+      "element_text": "a phased-array millimeter-wave transceiver executing adaptive beamforming channel estimation",
+      "passage_text": "A cellular base station uses a fixed omnidirectional antenna to measure signal-to-noise ratio at sub-6 GHz frequencies.",
+      "label": "Partial",
+      "rationale": "Shares wireless antenna channel measurement, but lacks phased-array mmWave and adaptive beamforming."
+    },
+    {
+      "pair_id": "CM_21",
+      "domain": "CleanTech (Y02)",
+      "section": "Abstract",
+      "element_text": "an amine-functionalized sorbent contactor capturing carbon dioxide from flue gas exhaust",
+      "passage_text": "A gas scrubber sprays aqueous alkaline water droplets in a packed tower to remove sulfur dioxide from turbine exhaust.",
+      "label": "Partial",
+      "rationale": "Shares exhaust gas chemical scrubbing contactor, but targets sulfur dioxide with alkaline spray rather than CO2 amine sorbent."
+    },
+    {
+      "pair_id": "CM_22",
+      "domain": "Semiconductors (H01L)",
+      "section": "Claims",
+      "element_text": "differential-thickness gate oxide grown over amorphized and non-amorphized silicon regions",
+      "passage_text": "A semiconductor fabrication step deposits a uniform silicon dioxide dielectric film across a planar polysilicon wafer.",
+      "label": "Partial",
+      "rationale": "Shares silicon gate oxide fabrication, but deposits uniform thickness without amorphized selective growth."
+    },
+    {
+      "pair_id": "CM_23",
+      "domain": "Optics / Networks (H04B)",
+      "section": "Abstract",
+      "element_text": "monitoring units in passive optical network branches applying predefined response time delays",
+      "passage_text": "An optical fiber link diagnostics unit measures backscattered attenuation along a point-to-point trunk line.",
+      "label": "Partial",
+      "rationale": "Covers optical fiber network diagnostics, but lacks tree-branch monitoring units and staggered response delays."
+    },
+    {
+      "pair_id": "CM_24",
+      "domain": "Security (H04L)",
+      "section": "Abstract",
+      "element_text": "single-pass block encryption embedding differential message integrity checks inside ciphertext blocks",
+      "passage_text": "A cryptographic network gateway encrypts packets using AES-CBC and appends a separate HMAC-SHA256 tag in a second pass.",
+      "label": "Partial",
+      "rationale": "Provides block encryption and message integrity, but uses a two-pass separate HMAC rather than single-pass embedded check."
+    },
+    {
+      "pair_id": "CM_25",
+      "domain": "Robotics (B25J)",
+      "section": "Abstract",
+      "element_text": "articulated robotic gripper fingers with tactile force feedback actuators",
+      "passage_text": "A pneumatic suction end-effector lifts flat cardboard boxes using a vacuum pressure switch.",
+      "label": "Partial",
+      "rationale": "Shares robotic manipulator end-effector grasping, but uses vacuum suction instead of articulated fingers and tactile actuators."
+    },
+    {
+      "pair_id": "CM_26",
+      "domain": "Automotive (B60W)",
+      "section": "Description",
+      "element_text": "solid-state LiDAR 3D point cloud fusion with stereoscopic optical camera frames",
+      "passage_text": "An autonomous vehicle perception unit processes monocular dashboard camera video using convolutional lane detection.",
+      "label": "Partial",
+      "rationale": "Shares autonomous vehicle optical camera perception, but lacks stereoscopic vision and LiDAR 3D point cloud fusion."
+    },
+    {
+      "pair_id": "CM_27",
+      "domain": "Quantum / Crypto (G06F)",
+      "section": "Abstract",
+      "element_text": "hardware cryptographic accelerator performing modular arithmetic for post-quantum lattice key encapsulation",
+      "passage_text": "A hardware RSA coprocessor accelerates big-integer modular exponentiation for classical public-key signatures.",
+      "label": "Partial",
+      "rationale": "Shares hardware modular arithmetic cryptographic acceleration, but implements classical RSA rather than post-quantum lattice KEM."
+    },
+    {
+      "pair_id": "CM_28",
+      "domain": "Materials (C08G)",
+      "section": "Abstract",
+      "element_text": "water-dispersion polyurethane resin emulsion adhesive with reduced hand tackiness",
+      "passage_text": "A solvent-based epoxy resin bonding agent cures under ultraviolet exposure for structural metal assembly.",
+      "label": "Partial",
+      "rationale": "Shares polymer resin adhesive function, but uses UV-cured solvent epoxy instead of aqueous polyurethane emulsion."
+    },
+    {
+      "pair_id": "CM_29",
+      "domain": "Aerospace / Fuel Cell (H01M)",
+      "section": "Abstract",
+      "element_text": "a fuel cell cathode coated with an oxygen-permeable liquid fuel barrier film",
+      "passage_text": "A proton-exchange membrane fuel cell stack circulates humidified hydrogen exhaust through an external condenser.",
+      "label": "Partial",
+      "rationale": "Shares fuel cell membrane/gas management domain, but lacks cathode oxygen-permeable liquid barrier coating."
+    },
+    {
+      "pair_id": "CM_30",
+      "domain": "Energy Storage (H02J)",
+      "section": "Abstract",
+      "element_text": "bidirectional power inverter managing vehicle-to-grid traction battery charging",
+      "passage_text": "A unidirectional AC-to-DC onboard charger rectifies grid voltage to recharge an electric scooter battery pack.",
+      "label": "Partial",
+      "rationale": "Shares electric vehicle AC-DC battery charging, but is unidirectional without vehicle-to-grid inverter control."
+    },
+    {
+      "pair_id": "CM_31",
+      "domain": "Batteries (H01M)",
+      "section": "Claims",
+      "element_text": "a silicon nanowire anode coated with a solid ceramic sulfide electrolyte layer",
+      "passage_text": "A reciprocating wind engine uses hinged panel pistons mounted opposite a central crankshaft.",
+      "label": "Missing",
+      "rationale": "Mechanical wind piston engine has zero overlap with solid-state battery electrode chemistry."
+    },
+    {
+      "pair_id": "CM_32",
+      "domain": "Batteries (H01M)",
+      "section": "Abstract",
+      "element_text": "an elastic fluoroelastomer buffer interlayer configured to suppress lithium dendrite growth",
+      "passage_text": "An electronic ticket refund platform validates event cancellation conditions over a web browser.",
+      "label": "Missing",
+      "rationale": "Software ticketing workflow is completely unrelated to electrochemical dendrite suppression."
+    },
+    {
+      "pair_id": "CM_33",
+      "domain": "AI / Computing (G06N)",
+      "section": "Abstract",
+      "element_text": "a dynamic token routing gate assigning query-key-value attention weights across sparse memory blocks",
+      "passage_text": "A collapsible stainless steel furniture reclining footrest bar slides along an S-shaped bracket.",
+      "label": "Missing",
+      "rationale": "Mechanical furniture recliner hardware has no overlap with transformer routing."
+    },
+    {
+      "pair_id": "CM_34",
+      "domain": "MedTech (A61B)",
+      "section": "Abstract",
+      "element_text": "a transcutaneous near-infrared spectrometer measuring blood glucose concentration without skin puncture",
+      "passage_text": "A garage door vent panel incorporates a stamped steel security grate and removable insulation cover.",
+      "label": "Missing",
+      "rationale": "Construction hardware is completely unrelated to biomedical optical glucose spectroscopy."
+    },
+    {
+      "pair_id": "CM_35",
+      "domain": "Telecom (H04W)",
+      "section": "Abstract",
+      "element_text": "a phased-array millimeter-wave transceiver executing adaptive beamforming channel estimation",
+      "passage_text": "A vacuum meat tumbling chamber lowers boiling point pressure to cool and massage swine muscle tissue.",
+      "label": "Missing",
+      "rationale": "Food processing machinery has zero overlap with millimeter-wave beamforming."
+    },
+    {
+      "pair_id": "CM_36",
+      "domain": "CleanTech (Y02)",
+      "section": "Abstract",
+      "element_text": "an amine-functionalized sorbent contactor capturing carbon dioxide from flue gas exhaust",
+      "passage_text": "A dental denture flange connects via elastically hinged segments over the mylohyoid ridge.",
+      "label": "Missing",
+      "rationale": "Dental prosthetics have zero overlap with carbon dioxide sorbent capture."
+    },
+    {
+      "pair_id": "CM_37",
+      "domain": "Semiconductors (H01L)",
+      "section": "Abstract",
+      "element_text": "differential-thickness gate oxide grown over amorphized and non-amorphized silicon regions",
+      "passage_text": "A printing paper winding roller maintains web tension for low-stiffness coated stock.",
+      "label": "Missing",
+      "rationale": "Paper-handling rollers have no overlap with semiconductor gate oxide growth."
+    },
+    {
+      "pair_id": "CM_38",
+      "domain": "Optics / Networks (H04B)",
+      "section": "Abstract",
+      "element_text": "monitoring units in passive optical network branches applying predefined response time delays",
+      "passage_text": "A portable motor vehicle washing trailer carries recycled water tanks and detergent nozzles.",
+      "label": "Missing",
+      "rationale": "Vehicle washing equipment is unrelated to passive optical network monitoring."
+    },
+    {
+      "pair_id": "CM_39",
+      "domain": "Security (H04L)",
+      "section": "Abstract",
+      "element_text": "single-pass block encryption embedding differential message integrity checks inside ciphertext blocks",
+      "passage_text": "A wellbore hydraulic piston assembly assists insertion of production casing strings into earth formations.",
+      "label": "Missing",
+      "rationale": "Oilfield wellbore casing equipment has zero overlap with cryptographic protocols."
+    },
+    {
+      "pair_id": "CM_40",
+      "domain": "Robotics (B25J)",
+      "section": "Abstract",
+      "element_text": "articulated robotic gripper fingers with tactile force feedback actuators",
+      "passage_text": "An aqueous silver colloid and hydrogen peroxide shock solution sanitizes dental water lines.",
+      "label": "Missing",
+      "rationale": "Chemical sanitization of water lines is unrelated to robotic tactile grippers."
+    },
+    {
+      "pair_id": "CM_41",
+      "domain": "Automotive (B60W)",
+      "section": "Abstract",
+      "element_text": "solid-state LiDAR 3D point cloud fusion with stereoscopic optical camera frames",
+      "passage_text": "A sterile collagen extracellular matrix derived from animal tissue is implanted for wound healing.",
+      "label": "Missing",
+      "rationale": "Biologic collagen implant has no overlap with autonomous vehicle LiDAR/camera fusion."
+    },
+    {
+      "pair_id": "CM_42",
+      "domain": "Quantum / Crypto (G06F)",
+      "section": "Abstract",
+      "element_text": "hardware cryptographic accelerator performing modular arithmetic for post-quantum lattice key encapsulation",
+      "passage_text": "An insulated fiberglass wrap sandwiched between polyethylene sheets insulates hot water pipes.",
+      "label": "Missing",
+      "rationale": "Pipe thermal insulation has zero overlap with post-quantum hardware cryptography."
+    },
+    {
+      "pair_id": "CM_43",
+      "domain": "Materials (C08G)",
+      "section": "Abstract",
+      "element_text": "water-dispersion polyurethane resin emulsion adhesive with reduced hand tackiness",
+      "passage_text": "A dual-level operating system job scheduler dispatches background I/O requests using chained timers.",
+      "label": "Missing",
+      "rationale": "OS kernel job scheduling is unrelated to polyurethane adhesive chemistry."
+    },
+    {
+      "pair_id": "CM_44",
+      "domain": "Aerospace / Fuel Cell (H01M)",
+      "section": "Abstract",
+      "element_text": "a fuel cell cathode coated with an oxygen-permeable liquid fuel barrier film",
+      "passage_text": "A laparoscopic surgical stapling instrument drives staples along tissue clamped in an anvil channel.",
+      "label": "Missing",
+      "rationale": "Surgical stapling mechanics have zero overlap with fuel cell cathode films."
+    },
+    {
+      "pair_id": "CM_45",
+      "domain": "Energy Storage (H02J)",
+      "section": "Abstract",
+      "element_text": "bidirectional power inverter managing vehicle-to-grid traction battery charging",
+      "passage_text": "A corrugated bellows with U-shaped planar webs couples two articulated passenger rail cars.",
+      "label": "Missing",
+      "rationale": "Mechanical rail-car bellows coupling is unrelated to bidirectional V2G inverters."
+    },
+    {
+      "pair_id": "CM_46",
+      "domain": "Biotech / mRNA (C12N)",
+      "section": "Claims",
+      "element_text": "ionizable lipid nanoparticles encapsulating modified mRNA encoding a viral spike antigen",
+      "passage_text": "1. A vaccine formulation comprising ionizable lipid nanoparticles encapsulating nucleoside-modified mRNA that encodes a viral spike protein antigen.",
+      "label": "Exact",
+      "rationale": "All core formulation limitations (ionizable LNP, modified mRNA, viral spike antigen) match."
+    },
+    {
+      "pair_id": "CM_47",
+      "domain": "Aerospace (F02C)",
+      "section": "Claims",
+      "element_text": "exhaust heat recovery valve prioritizing thermal flow among engine, transmission, and cabin heater",
+      "passage_text": "An exhaust heat recovery system controllable to prioritize thermal energy routing among an internal combustion engine, transmission fluid, and passenger cabin heater.",
+      "label": "Exact",
+      "rationale": "Exact structural and control-logic match for prioritized exhaust heat routing."
+    },
+    {
+      "pair_id": "CM_48",
+      "domain": "Turbomachinery (F04D)",
+      "section": "Claims",
+      "element_text": "centrifugal turbo-compressor rotor shaft supported by active magnetic bearings",
+      "passage_text": "A high-speed centrifugal turbo-compressor wherein the impeller rotor shaft is radially and axially levitated by active magnetic bearings.",
+      "label": "Exact",
+      "rationale": "Discloses centrifugal turbo-compressor rotor supported on active magnetic bearings."
+    },
+    {
+      "pair_id": "CM_49",
+      "domain": "Acoustics / Audio (H04R)",
+      "section": "Description",
+      "element_text": "digital convolution filters applying stored room impulse responses with variable delay lines",
+      "passage_text": "Digital filters convolve an audio source signal with stored room impulse response coefficients while signal delay devices apply programmable time delays.",
+      "label": "Exact",
+      "rationale": "Matches digital convolution with stored impulse responses and programmable delay lines."
+    },
+    {
+      "pair_id": "CM_50",
+      "domain": "Quantum Optics (G02F)",
+      "section": "Claims",
+      "element_text": "birefringent GRIN lens polarization phase modulator paired with single-frame CCD Stokes analyzer",
+      "passage_text": "A static full-Stokes polarimeter comprising a graded-index birefringent optical phase modulator lens and a CCD imaging sensor computing Stokes parameters from a single frame.",
+      "label": "Exact",
+      "rationale": "Matches birefringent GRIN optical phase modulator and single-frame CCD Stokes detection."
+    },
+    {
+      "pair_id": "CM_51",
+      "domain": "AI / Privacy (G06F)",
+      "section": "Claims",
+      "element_text": "federated learning aggregator injecting calibrated Gaussian differential privacy noise into client gradients",
+      "passage_text": "A federated training server aggregating model updates while injecting calibrated Gaussian noise to enforce differential privacy guarantees on client gradients.",
+      "label": "Exact",
+      "rationale": "Discloses federated learning aggregation with calibrated Gaussian differential privacy noise."
+    },
+    {
+      "pair_id": "CM_52",
+      "domain": "Semiconductors (H01L)",
+      "section": "Claims",
+      "element_text": "floating-gate tunneling MOS memory transistor with controlled drain withstanding voltage",
+      "passage_text": "An EEPROM cell comprising a floating-gate tunneling metal-oxide-semiconductor transistor having a drain region configured with a specified withstanding voltage during read and discharge.",
+      "label": "Exact",
+      "rationale": "Matches floating-gate tunneling MOS cell and drain withstanding voltage specification."
+    },
+    {
+      "pair_id": "CM_53",
+      "domain": "MedTech (A61B)",
+      "section": "Claims",
+      "element_text": "atherectomy catheter distal housing with side window and guided rotary cutting blade",
+      "passage_text": "An intravascular atherectomy catheter including a distal housing having a side window and a rotatable cutting blade constrained along an axial guiding structure.",
+      "label": "Exact",
+      "rationale": "Matches intravascular catheter housing, side window, and guided rotary cutting blade."
+    },
+    {
+      "pair_id": "CM_54",
+      "domain": "RF / Telecom (H04B)",
+      "section": "Claims",
+      "element_text": "passive RFID transponder diode rectifier receiver with overvoltage capacitor guard and pulse comparator",
+      "passage_text": "A passive radio frequency transponder featuring an external diode rectifier receiver, a low-current overvoltage protection circuit for the signal capacitor, and a pulse-sharpening comparator.",
+      "label": "Exact",
+      "rationale": "Matches passive RF transponder diode rectifier, overvoltage guard, and pulse comparator."
+    },
+    {
+      "pair_id": "CM_55",
+      "domain": "Materials / Catalysis (B01J)",
+      "section": "Description",
+      "element_text": "palladium-zinc oxide autothermal steam reforming catalyst producing low-CO hydrogen from methanol",
+      "passage_text": "Methanol, steam, and oxygen are reacted in an autothermal reformer over a palladium and zinc oxide catalyst to yield high-purity hydrogen gas with minimized carbon monoxide.",
+      "label": "Exact",
+      "rationale": "Matches Pd-ZnO catalyst and methanol autothermal reforming for low-CO hydrogen."
+    },
+    {
+      "pair_id": "CM_56",
+      "domain": "Civil / Fire Safety (E04B)",
+      "section": "Claims",
+      "element_text": "multi-layered architectural expansion joint fire barrier with insulating layer between support and intumescent layers",
+      "passage_text": "A multi-dimensional architectural expansion joint fire barrier having an insulating layer sandwiched between a mechanical support layer and an intumescent material layer.",
+      "label": "Exact",
+      "rationale": "Exact match on architectural expansion joint fire barrier layer ordering."
+    },
+    {
+      "pair_id": "CM_57",
+      "domain": "Computer Vision (G06T)",
+      "section": "Description",
+      "element_text": "two-layer neural network combining high-frequency edge focus/motion cues with low-frequency interior intensity for video segmentation",
+      "passage_text": "A two-layered neural network ingests high-frequency edge focus and motion measurements alongside low-frequency object interior intensity cues to segment moving foreground objects.",
+      "label": "Exact",
+      "rationale": "Matches two-layer NN fusing high-freq focus/motion and low-freq intensity cues."
+    },
+    {
+      "pair_id": "CM_58",
+      "domain": "CleanTech / Membranes (B01D)",
+      "section": "Claims",
+      "element_text": "fuel cell exhaust coupled to vapor-permeable membrane dehumidifier for aircraft inert gas generation",
+      "passage_text": "An aircraft inerting system routing fuel cell exhaust air into a vapor-permeable membrane module that vents water vapor externally for passive gas dehumidification.",
+      "label": "Exact",
+      "rationale": "Matches aircraft inerting, fuel cell exhaust, and vapor-permeable membrane dehumidifier."
+    },
+    {
+      "pair_id": "CM_59",
+      "domain": "Robotics / MedTech (A61B)",
+      "section": "Claims",
+      "element_text": "biocompatible microelectrode neural interface with subcutaneous wireless telemetry link",
+      "passage_text": "An implantable brain-computer interface comprising a biocompatible microelectrode array wired to a subcutaneous radio-frequency telemetry transceiver.",
+      "label": "Exact",
+      "rationale": "Matches biocompatible microelectrode neural interface and subcutaneous telemetry."
+    },
+    {
+      "pair_id": "CM_60",
+      "domain": "Memory / Hardware (G11C)",
+      "section": "Claims",
+      "element_text": "non-volatile resistive RAM crossbar array executing analog matrix-vector multiplication in memory",
+      "passage_text": "A neuromorphic hardware accelerator built from a non-volatile resistive RAM crossbar array configured to perform in-memory analog matrix-vector multiplication.",
+      "label": "Exact",
+      "rationale": "Matches non-volatile ReRAM crossbar performing in-memory analog MAC operations."
+    },
+    {
+      "pair_id": "CM_61",
+      "domain": "Biotech / mRNA (C12N)",
+      "section": "Abstract",
+      "element_text": "ionizable lipid nanoparticles encapsulating modified mRNA encoding a viral spike antigen",
+      "passage_text": "A recombinant subunit vaccine mixes purified viral envelope protein with an aluminum hydroxide adjuvant suspension.",
+      "label": "Partial",
+      "rationale": "Targets viral antigen immunization, but uses protein subunit + alum adjuvant instead of mRNA-LNP."
+    },
+    {
+      "pair_id": "CM_62",
+      "domain": "Aerospace (F02C)",
+      "section": "Abstract",
+      "element_text": "exhaust heat recovery valve prioritizing thermal flow among engine, transmission, and cabin heater",
+      "passage_text": "A radiator coolant thermostat opens a bypass loop to warm up an automotive engine block faster during cold starts.",
+      "label": "Partial",
+      "rationale": "Shares vehicle thermal management bypass control, but lacks exhaust heat recovery and multi-subsystem prioritization."
+    },
+    {
+      "pair_id": "CM_63",
+      "domain": "Turbomachinery (F04D)",
+      "section": "Abstract",
+      "element_text": "centrifugal turbo-compressor rotor shaft supported by active magnetic bearings",
+      "passage_text": "An industrial centrifugal air blower rotates on hydrodynamic oil-film journal bearings inside a cast housing.",
+      "label": "Partial",
+      "rationale": "Shares centrifugal turbomachinery rotor architecture, but uses oil-film bearings rather than active magnetic bearings."
+    },
+    {
+      "pair_id": "CM_64",
+      "domain": "Acoustics / Audio (H04R)",
+      "section": "Abstract",
+      "element_text": "digital convolution filters applying stored room impulse responses with variable delay lines",
+      "passage_text": "An analog spring reverb tank adds mechanical echo delay to an electric guitar amplifier signal.",
+      "label": "Partial",
+      "rationale": "Shares acoustic reverberation synthesis goal, but uses analog spring mechanics instead of digital impulse-response convolution."
+    },
+    {
+      "pair_id": "CM_65",
+      "domain": "Quantum Optics (G02F)",
+      "section": "Abstract",
+      "element_text": "birefringent GRIN lens polarization phase modulator paired with single-frame CCD Stokes analyzer",
+      "passage_text": "A rotating quarter-wave plate polarimeter mechanically steps through four angles to sequentially capture polarized laser intensity.",
+      "label": "Partial",
+      "rationale": "Measures optical polarization state, but requires mechanical rotation rather than static single-frame GRIN modulation."
+    },
+    {
+      "pair_id": "CM_66",
+      "domain": "AI / Privacy (G06F)",
+      "section": "Abstract",
+      "element_text": "federated learning aggregator injecting calibrated Gaussian differential privacy noise into client gradients",
+      "passage_text": "A distributed parameter server averages mini-batch stochastic gradients synchronously across worker GPUs in a datacenter.",
+      "label": "Partial",
+      "rationale": "Shares distributed gradient aggregation, but lacks client federation and differential privacy noise calibration."
+    },
+    {
+      "pair_id": "CM_67",
+      "domain": "Semiconductors (H01L)",
+      "section": "Abstract",
+      "element_text": "floating-gate tunneling MOS memory transistor with controlled drain withstanding voltage",
+      "passage_text": "A volatile six-transistor SRAM bitcell stores binary state using cross-coupled CMOS inverters.",
+      "label": "Partial",
+      "rationale": "Shares semiconductor memory transistor circuit domain, but is volatile SRAM rather than floating-gate tunneling EEPROM."
+    },
+    {
+      "pair_id": "CM_68",
+      "domain": "MedTech (A61B)",
+      "section": "Abstract",
+      "element_text": "atherectomy catheter distal housing with side window and guided rotary cutting blade",
+      "passage_text": "An intravascular angioplasty balloon catheter inflates inside a coronary artery to compress arterial plaque radially.",
+      "label": "Partial",
+      "rationale": "Shares intravascular plaque treatment catheter, but uses balloon compression instead of side-window rotary cutting."
+    },
+    {
+      "pair_id": "CM_69",
+      "domain": "RF / Telecom (H04B)",
+      "section": "Abstract",
+      "element_text": "passive RFID transponder diode rectifier receiver with overvoltage capacitor guard and pulse comparator",
+      "passage_text": "An active battery-powered Bluetooth beacon periodically broadcasts telemetry packets at 2.4 GHz.",
+      "label": "Partial",
+      "rationale": "Shares wireless RF identification transponder role, but is active battery-powered BLE instead of passive diode-rectifier RFID."
+    },
+    {
+      "pair_id": "CM_70",
+      "domain": "Materials / Catalysis (B01J)",
+      "section": "Abstract",
+      "element_text": "palladium-zinc oxide autothermal steam reforming catalyst producing low-CO hydrogen from methanol",
+      "passage_text": "An alkaline water electrolyzer splits liquid water into hydrogen and oxygen using nickel electrodes.",
+      "label": "Partial",
+      "rationale": "Produces hydrogen gas, but uses water electrolysis instead of Pd-ZnO catalytic methanol reforming."
+    },
+    {
+      "pair_id": "CM_71",
+      "domain": "Civil / Fire Safety (E04B)",
+      "section": "Abstract",
+      "element_text": "multi-layered architectural expansion joint fire barrier with insulating layer between support and intumescent layers",
+      "passage_text": "A silicone weatherproofing sealant caulk fills concrete sidewalk expansion joints to block rainwater infiltration.",
+      "label": "Partial",
+      "rationale": "Addresses architectural expansion joint sealing, but targets waterproofing rather than multi-layer intumescent fire barrier."
+    },
+    {
+      "pair_id": "CM_72",
+      "domain": "Computer Vision (G06T)",
+      "section": "Abstract",
+      "element_text": "two-layer neural network combining high-frequency edge focus/motion cues with low-frequency interior intensity for video segmentation",
+      "passage_text": "A background subtraction algorithm applies a per-pixel Gaussian mixture model to detect moving pedestrians in static CCTV footage.",
+      "label": "Partial",
+      "rationale": "Shares moving foreground video segmentation objective, but uses classical GMM rather than multi-cue neural network."
+    },
+    {
+      "pair_id": "CM_73",
+      "domain": "CleanTech / Membranes (B01D)",
+      "section": "Abstract",
+      "element_text": "fuel cell exhaust coupled to vapor-permeable membrane dehumidifier for aircraft inert gas generation",
+      "passage_text": "A compressed nitrogen bottle bank purges oxygen from aircraft wing fuel tanks during climb.",
+      "label": "Partial",
+      "rationale": "Shares aircraft fuel tank inerting purpose, but uses stored nitrogen bottles rather than fuel cell exhaust membrane."
+    },
+    {
+      "pair_id": "CM_74",
+      "domain": "Robotics / MedTech (A61B)",
+      "section": "Abstract",
+      "element_text": "biocompatible microelectrode neural interface with subcutaneous wireless telemetry link",
+      "passage_text": "A scalp EEG headband uses wet surface sponge electrodes connected via USB cable to a laptop.",
+      "label": "Partial",
+      "rationale": "Records neural electrophysiological signals, but is non-invasive wired scalp EEG rather than implanted wireless microelectrodes."
+    },
+    {
+      "pair_id": "CM_75",
+      "domain": "Memory / Hardware (G11C)",
+      "section": "Abstract",
+      "element_text": "non-volatile resistive RAM crossbar array executing analog matrix-vector multiplication in memory",
+      "passage_text": "A systolic array of digital FP16 multiply-accumulate units streams weights from external HBM2 memory.",
+      "label": "Partial",
+      "rationale": "Accelerates matrix-vector multiplication for AI, but uses digital systolic ALU with off-chip DRAM instead of analog ReRAM crossbar."
+    },
+    {
+      "pair_id": "CM_76",
+      "domain": "Biotech / mRNA (C12N)",
+      "section": "Abstract",
+      "element_text": "ionizable lipid nanoparticles encapsulating modified mRNA encoding a viral spike antigen",
+      "passage_text": "A heavy-duty hydraulic log splitter drives a steel wedge through oak timber using a tractor power takeoff pump.",
+      "label": "Missing",
+      "rationale": "Hydraulic forestry machinery has zero overlap with mRNA lipid nanoparticles."
+    },
+    {
+      "pair_id": "CM_77",
+      "domain": "Aerospace (F02C)",
+      "section": "Abstract",
+      "element_text": "exhaust heat recovery valve prioritizing thermal flow among engine, transmission, and cabin heater",
+      "passage_text": "A search engine ranking pipeline weights query term frequency and document length normalization.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'engine': software search engine has zero overlap with automotive exhaust heat valves."
+    },
+    {
+      "pair_id": "CM_78",
+      "domain": "Turbomachinery (F04D)",
+      "section": "Abstract",
+      "element_text": "centrifugal turbo-compressor rotor shaft supported by active magnetic bearings",
+      "passage_text": "A magnetic refrigerator door gasket seals a polymer liner against a painted steel cabinet frame.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'magnetic': passive fridge magnet gasket is unrelated to active magnetic bearings."
+    },
+    {
+      "pair_id": "CM_79",
+      "domain": "Acoustics / Audio (H04R)",
+      "section": "Abstract",
+      "element_text": "digital convolution filters applying stored room impulse responses with variable delay lines",
+      "passage_text": "A pleated paper air filter traps pollen particles upstream of a residential HVAC blower.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'filter': physical air filter is unrelated to digital audio convolution."
+    },
+    {
+      "pair_id": "CM_80",
+      "domain": "Quantum Optics (G02F)",
+      "section": "Abstract",
+      "element_text": "birefringent GRIN lens polarization phase modulator paired with single-frame CCD Stokes analyzer",
+      "passage_text": "A stainless steel kitchen colander drains boiled pasta through stamped circular perforations.",
+      "label": "Missing",
+      "rationale": "Kitchen utensil has zero overlap with optical polarimetry."
+    },
+    {
+      "pair_id": "CM_81",
+      "domain": "AI / Privacy (G06F)",
+      "section": "Abstract",
+      "element_text": "federated learning aggregator injecting calibrated Gaussian differential privacy noise into client gradients",
+      "passage_text": "An acoustic muffler baffles engine exhaust noise using perforated fiberglass-packed chambers.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'noise': acoustic exhaust muffler has zero overlap with differential privacy."
+    },
+    {
+      "pair_id": "CM_82",
+      "domain": "Semiconductors (H01L)",
+      "section": "Abstract",
+      "element_text": "floating-gate tunneling MOS memory transistor with controlled drain withstanding voltage",
+      "passage_text": "A cast-iron storm drain grate channels street rainwater runoff into municipal sewer culverts.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'drain': civil storm drain has zero overlap with MOS transistor drain voltage."
+    },
+    {
+      "pair_id": "CM_83",
+      "domain": "MedTech (A61B)",
+      "section": "Abstract",
+      "element_text": "atherectomy catheter distal housing with side window and guided rotary cutting blade",
+      "passage_text": "A vinyl double-hung residential window frame tilts inward for exterior glass cleaning.",
+      "label": "Missing",
+      "rationale": "Lexical trap on 'window': architectural house window is unrelated to surgical catheter housing."
+    },
+    {
+      "pair_id": "CM_84",
+      "domain": "RF / Telecom (H04B)",
+      "section": "Abstract",
+      "element_text": "passive RFID transponder diode rectifier receiver with overvoltage capacitor guard and pulse comparator",
+      "passage_text": "A woven cotton textile dye bath fixes reactive blue chromophores at elevated alkaline pH.",
+      "label": "Missing",
+      "rationale": "Textile dyeing has zero overlap with passive RFID receiver circuits."
+    },
+    {
+      "pair_id": "CM_85",
+      "domain": "Materials / Catalysis (B01J)",
+      "section": "Abstract",
+      "element_text": "palladium-zinc oxide autothermal steam reforming catalyst producing low-CO hydrogen from methanol",
+      "passage_text": "A telescopic aluminum fishing rod locks adjacent tubular sections with friction ferrules.",
+      "label": "Missing",
+      "rationale": "Sporting fishing equipment has zero overlap with catalytic methanol reforming."
+    },
+    {
+      "pair_id": "CM_86",
+      "domain": "Civil / Fire Safety (E04B)",
+      "section": "Abstract",
+      "element_text": "multi-layered architectural expansion joint fire barrier with insulating layer between support and intumescent layers",
+      "passage_text": "A blockchain smart contract settles cryptocurrency token swaps across liquidity pools.",
+      "label": "Missing",
+      "rationale": "Blockchain finance has zero overlap with architectural fire barriers."
+    },
+    {
+      "pair_id": "CM_87",
+      "domain": "Computer Vision (G06T)",
+      "section": "Abstract",
+      "element_text": "two-layer neural network combining high-frequency edge focus/motion cues with low-frequency interior intensity for video segmentation",
+      "passage_text": "An automatic lawn sprinkler rotates a brass impact head across turf zones via gear reduction.",
+      "label": "Missing",
+      "rationale": "Irrigation sprinkler has zero overlap with neural video segmentation."
+    },
+    {
+      "pair_id": "CM_88",
+      "domain": "CleanTech / Membranes (B01D)",
+      "section": "Abstract",
+      "element_text": "fuel cell exhaust coupled to vapor-permeable membrane dehumidifier for aircraft inert gas generation",
+      "passage_text": "A musical cello bow draws rosined horsehair across wound steel strings.",
+      "label": "Missing",
+      "rationale": "Musical instrument acoustics have zero overlap with aircraft fuel-cell inerting."
+    },
+    {
+      "pair_id": "CM_89",
+      "domain": "Robotics / MedTech (A61B)",
+      "section": "Abstract",
+      "element_text": "biocompatible microelectrode neural interface with subcutaneous wireless telemetry link",
+      "passage_text": "A commercial bread dough mixer kneads wheat flour using a spiral stainless steel hook.",
+      "label": "Missing",
+      "rationale": "Bakery machinery has zero overlap with neural microelectrode implants."
+    },
+    {
+      "pair_id": "CM_90",
+      "domain": "Memory / Hardware (G11C)",
+      "section": "Abstract",
+      "element_text": "non-volatile resistive RAM crossbar array executing analog matrix-vector multiplication in memory",
+      "passage_text": "A leather equestrian saddle uses wooden tree arches and brass stirrup bars.",
+      "label": "Missing",
+      "rationale": "Equestrian tack has zero overlap with resistive RAM crossbar computing."
+    },
+    {
+      "pair_id": "CM_91",
+      "domain": "Quantum Computing (G06N)",
+      "section": "Claims",
+      "element_text": "superconducting transmon qubit array coupled via tunable microwave flux resonators",
+      "passage_text": "1. A quantum processor comprising a planar superconducting transmon qubit array interconnected by tunable microwave flux-biased resonators.",
+      "label": "Exact",
+      "rationale": "Matches superconducting transmon qubit array and tunable microwave flux resonators."
+    },
+    {
+      "pair_id": "CM_92",
+      "domain": "Wind Energy (F03D)",
+      "section": "Claims",
+      "element_text": "individual blade pitch actuators governed by upwind LiDAR gust feed-forward control",
+      "passage_text": "A wind turbine controller adjusting individual rotor blade pitch actuators in response to upwind nacelle-mounted LiDAR gust measurements.",
+      "label": "Exact",
+      "rationale": "Matches individual blade pitch actuation with upwind LiDAR feed-forward gust control."
+    },
+    {
+      "pair_id": "CM_93",
+      "domain": "Photovoltaics (H01L)",
+      "section": "Claims",
+      "element_text": "perovskite-silicon tandem solar cell with transparent indium tin oxide recombination layer",
+      "passage_text": "A multi-junction photovoltaic device stacking a perovskite top absorber over a crystalline silicon bottom cell separated by a transparent ITO recombination junction.",
+      "label": "Exact",
+      "rationale": "Matches perovskite-silicon tandem architecture and ITO transparent recombination layer."
+    },
+    {
+      "pair_id": "CM_94",
+      "domain": "Medical Diagnostics (A61B)",
+      "section": "Claims",
+      "element_text": "cone-beam breast CT 3D calcification segmentation and lesion malignancy scoring",
+      "passage_text": "A cone-beam breast CT computer-aided diagnosis engine executing 3D calcification segmentation to output a lesion malignancy probability score.",
+      "label": "Exact",
+      "rationale": "Exact match on cone-beam breast CT 3D calcification segmentation and malignancy scoring."
+    },
+    {
+      "pair_id": "CM_95",
+      "domain": "Electrochemistry (C25B)",
+      "section": "Description",
+      "element_text": "anion-exchange membrane water electrolyzer operating with nickel-iron layered double hydroxide anode",
+      "passage_text": "An alkaline anion-exchange membrane electrolyzer incorporates a nickel-iron layered double hydroxide oxygen evolution anode.",
+      "label": "Exact",
+      "rationale": "Matches AEM water electrolyzer and NiFe-LDH anode composition."
+    },
+    {
+      "pair_id": "CM_96",
+      "domain": "Photolithography (G03F)",
+      "section": "Claims",
+      "element_text": "sub-resolution optical proximity correction assist bars orthogonal to primary mask features",
+      "passage_text": "A photolithography reticle having non-resolvable optical proximity correction features oriented orthogonally to adjacent resolvable pattern lines.",
+      "label": "Exact",
+      "rationale": "Matches orthogonal sub-resolution optical proximity correction bars on photolithography mask."
+    },
+    {
+      "pair_id": "CM_97",
+      "domain": "Autonomous Flight (B64C)",
+      "section": "Claims",
+      "element_text": "unmanned aerial vehicle obstacle avoidance using optical flow and ultrasonic rangefinders",
+      "passage_text": "An autonomous UAV flight controller fusing downward optical flow velocity with forward ultrasonic rangefinder obstacle distance.",
+      "label": "Exact",
+      "rationale": "Matches UAV autonomous obstacle avoidance via optical flow and ultrasonic rangefinder."
+    },
+    {
+      "pair_id": "CM_98",
+      "domain": "Water Purification (C02F)",
+      "section": "Claims",
+      "element_text": "graphene-oxide nanocomposite desalination membrane with selective monovalent ion sieving",
+      "passage_text": "A reverse-osmosis filtration layer formed from stacked graphene-oxide nanosheets exhibiting selective monovalent ion sieving.",
+      "label": "Exact",
+      "rationale": "Matches graphene-oxide nanocomposite membrane and selective ion sieving."
+    },
+    {
+      "pair_id": "CM_99",
+      "domain": "Network Security (H04L)",
+      "section": "Claims",
+      "element_text": "access point locally verifying signed device certificate while asynchronously checking revocation server",
+      "passage_text": "A wireless access point validates a client's signed public-key certificate from local cache and contacts a remote authentication server for certificate revocation status.",
+      "label": "Exact",
+      "rationale": "Matches local signed certificate check plus asynchronous remote revocation query."
+    },
+    {
+      "pair_id": "CM_100",
+      "domain": "Thermal Storage (F28D)",
+      "section": "Description",
+      "element_text": "insulated solar thermal collector circulating conditioning air through baffled phase-change heat storage",
+      "passage_text": "A solar thermal unit pumps conditioning air across collector faces and baffled interior heat-retaining storage material inside an insulated housing.",
+      "label": "Exact",
+      "rationale": "Matches insulated solar collector, baffled heat storage, and circulating conditioning air."
+    },
+    {
+      "pair_id": "CM_101",
+      "domain": "Quantum Computing (G06N)",
+      "section": "Abstract",
+      "element_text": "superconducting transmon qubit array coupled via tunable microwave flux resonators",
+      "passage_text": "A trapped-ion quantum register confines ytterbium ions in a linear RF Paul trap addressed by Raman laser pulses.",
+      "label": "Partial",
+      "rationale": "Implements multi-qubit quantum processor, but uses laser-addressed trapped ions instead of superconducting transmons."
+    },
+    {
+      "pair_id": "CM_102",
+      "domain": "Wind Energy (F03D)",
+      "section": "Abstract",
+      "element_text": "individual blade pitch actuators governed by upwind LiDAR gust feed-forward control",
+      "passage_text": "A passive stall-regulated wind rotor limits peak generator torque using fixed-pitch twisted aerodynamic blades.",
+      "label": "Partial",
+      "rationale": "Addresses wind turbine aerodynamic load limiting, but uses passive fixed pitch without actuators or LiDAR."
+    },
+    {
+      "pair_id": "CM_103",
+      "domain": "Photovoltaics (H01L)",
+      "section": "Abstract",
+      "element_text": "perovskite-silicon tandem solar cell with transparent indium tin oxide recombination layer",
+      "passage_text": "A single-junction monocrystalline silicon solar panel applies an anti-reflective silicon nitride coating.",
+      "label": "Partial",
+      "rationale": "Covers crystalline silicon solar cell technology, but lacks perovskite top junction and ITO tandem layer."
+    },
+    {
+      "pair_id": "CM_104",
+      "domain": "Medical Diagnostics (A61B)",
+      "section": "Abstract",
+      "element_text": "cone-beam breast CT 3D calcification segmentation and lesion malignancy scoring",
+      "passage_text": "A 2D full-field digital mammography workstation enhances micro-contrast along planar X-ray projections.",
+      "label": "Partial",
+      "rationale": "Targets X-ray breast cancer imaging, but is planar 2D mammography without 3D CT segmentation or malignancy scoring."
+    },
+    {
+      "pair_id": "CM_105",
+      "domain": "Electrochemistry (C25B)",
+      "section": "Abstract",
+      "element_text": "anion-exchange membrane water electrolyzer operating with nickel-iron layered double hydroxide anode",
+      "passage_text": "A proton-exchange membrane electrolyzer oxidizes pure water over an iridium oxide catalyst on titanium felt.",
+      "label": "Partial",
+      "rationale": "Covers membrane water electrolysis for hydrogen, but uses acidic PEM + iridium instead of alkaline AEM + NiFe-LDH."
+    },
+    {
+      "pair_id": "CM_106",
+      "domain": "Photolithography (G03F)",
+      "section": "Abstract",
+      "element_text": "sub-resolution optical proximity correction assist bars orthogonal to primary mask features",
+      "passage_text": "An extreme ultraviolet reflective blank mask uses multilayer molybdenum-silicon Bragg mirrors.",
+      "label": "Partial",
+      "rationale": "Covers semiconductor photolithography masks, but describes EUV Bragg mirror blanks rather than orthogonal OPC assist bars."
+    },
+    {
+      "pair_id": "CM_107",
+      "domain": "Autonomous Flight (B64C)",
+      "section": "Abstract",
+      "element_text": "unmanned aerial vehicle obstacle avoidance using optical flow and ultrasonic rangefinders",
+      "passage_text": "A quadrotor drone follows preprogrammed GPS waypoints using barometric altitude hold and IMU stabilization.",
+      "label": "Partial",
+      "rationale": "Covers autonomous UAV flight control, but uses GPS/barometer navigation without optical flow or ultrasonic obstacle avoidance."
+    },
+    {
+      "pair_id": "CM_108",
+      "domain": "Water Purification (C02F)",
+      "section": "Abstract",
+      "element_text": "graphene-oxide nanocomposite desalination membrane with selective monovalent ion sieving",
+      "passage_text": "A granular activated carbon cartridge adsorbs chlorine and organic odor compounds from municipal tap water.",
+      "label": "Partial",
+      "rationale": "Covers carbon-based water filtration, but relies on bulk adsorption rather than graphene-oxide ion-sieving desalination."
+    },
+    {
+      "pair_id": "CM_109",
+      "domain": "Network Security (H04L)",
+      "section": "Abstract",
+      "element_text": "access point locally verifying signed device certificate while asynchronously checking revocation server",
+      "passage_text": "A Wi-Fi router authenticates home devices using a static WPA2 pre-shared passphrase stored in flash.",
+      "label": "Partial",
+      "rationale": "Covers wireless access point device authentication, but uses static pre-shared passphrase rather than PKI certificates and revocation."
+    },
+    {
+      "pair_id": "CM_110",
+      "domain": "Thermal Storage (F28D)",
+      "section": "Abstract",
+      "element_text": "insulated solar thermal collector circulating conditioning air through baffled phase-change heat storage",
+      "passage_text": "A rooftop evacuated-tube solar water heater thermosiphons potable water directly into an unbaffled steel tank.",
+      "label": "Partial",
+      "rationale": "Covers solar thermal heat collection and storage, but uses direct water thermosiphon rather than baffled air circulation."
+    },
+    {
+      "pair_id": "CM_111",
+      "domain": "Quantum Computing (G06N)",
+      "section": "Abstract",
+      "element_text": "superconducting transmon qubit array coupled via tunable microwave flux resonators",
+      "passage_text": "A rotary lawnmower deck mulches grass clippings using curved twin steel cutting blades.",
+      "label": "Missing",
+      "rationale": "Lawn care machinery has zero overlap with superconducting quantum processors."
+    },
+    {
+      "pair_id": "CM_112",
+      "domain": "Wind Energy (F03D)",
+      "section": "Abstract",
+      "element_text": "individual blade pitch actuators governed by upwind LiDAR gust feed-forward control",
+      "passage_text": "A fountain pen nib feeds water-soluble ink through capillary slits molded in an ebonite comb.",
+      "label": "Missing",
+      "rationale": "Stationery writing nibs have zero overlap with LiDAR-controlled wind turbines."
+    },
+    {
+      "pair_id": "CM_113",
+      "domain": "Photovoltaics (H01L)",
+      "section": "Abstract",
+      "element_text": "perovskite-silicon tandem solar cell with transparent indium tin oxide recombination layer",
+      "passage_text": "A ceramic dinnerware glaze fires feldspar and silica at 1250 degrees Celsius in a gas kiln.",
+      "label": "Missing",
+      "rationale": "Pottery glazing has zero overlap with tandem solar photovoltaics."
+    },
+    {
+      "pair_id": "CM_114",
+      "domain": "Medical Diagnostics (A61B)",
+      "section": "Abstract",
+      "element_text": "cone-beam breast CT 3D calcification segmentation and lesion malignancy scoring",
+      "passage_text": "A hydraulic forklift mast elevates wooden shipping pallets using dual-stage telescoping chains.",
+      "label": "Missing",
+      "rationale": "Warehouse forklift mechanics have zero overlap with 3D breast CT diagnostics."
+    },
+    {
+      "pair_id": "CM_115",
+      "domain": "Electrochemistry (C25B)",
+      "section": "Abstract",
+      "element_text": "anion-exchange membrane water electrolyzer operating with nickel-iron layered double hydroxide anode",
+      "passage_text": "A stringed acoustic violin bridge transmits bowed string vibrations into a spruce soundboard.",
+      "label": "Missing",
+      "rationale": "Musical violin construction has zero overlap with water electrolyzers."
+    },
+    {
+      "pair_id": "CM_116",
+      "domain": "Photolithography (G03F)",
+      "section": "Abstract",
+      "element_text": "sub-resolution optical proximity correction assist bars orthogonal to primary mask features",
+      "passage_text": "A refrigerated dairy milk tanker truck cleans stainless compartments via spray balls.",
+      "label": "Missing",
+      "rationale": "Dairy transport tankers have zero overlap with photolithography masks."
+    },
+    {
+      "pair_id": "CM_117",
+      "domain": "Autonomous Flight (B64C)",
+      "section": "Abstract",
+      "element_text": "unmanned aerial vehicle obstacle avoidance using optical flow and ultrasonic rangefinders",
+      "passage_text": "A knitted wool winter sweater sleeve finishes cuffs with ribbed elastic yarn stitching.",
+      "label": "Missing",
+      "rationale": "Textile knitting has zero overlap with autonomous UAV navigation."
+    },
+    {
+      "pair_id": "CM_118",
+      "domain": "Water Purification (C02F)",
+      "section": "Abstract",
+      "element_text": "graphene-oxide nanocomposite desalination membrane with selective monovalent ion sieving",
+      "passage_text": "A mechanical typewriter escapement advances a paper platen carriage one character space per keystroke.",
+      "label": "Missing",
+      "rationale": "Mechanical typewriters have zero overlap with desalination membranes."
+    },
+    {
+      "pair_id": "CM_119",
+      "domain": "Network Security (H04L)",
+      "section": "Abstract",
+      "element_text": "access point locally verifying signed device certificate while asynchronously checking revocation server",
+      "passage_text": "A concrete sidewalk curb ramp installs tactile detectable warning domes for pedestrian crossings.",
+      "label": "Missing",
+      "rationale": "Civil sidewalk construction has zero overlap with PKI certificate verification."
+    },
+    {
+      "pair_id": "CM_120",
+      "domain": "Thermal Storage (F28D)",
+      "section": "Abstract",
+      "element_text": "insulated solar thermal collector circulating conditioning air through baffled phase-change heat storage",
+      "passage_text": "A pneumatic nail gun drives collated framing nails into pine studs via compressed air pistons.",
+      "label": "Missing",
+      "rationale": "Carpentry nail guns have zero overlap with solar thermal storage."
+    }
+  ]
+}
