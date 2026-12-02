@@ -1,0 +1,162 @@
+{
+  "n_examples": 45,
+  "accuracy": 0.8444,
+  "macro_f1": 0.8355,
+  "weighted_f1": 0.8355,
+  "per_class": {
+    "Missing": {
+      "precision": 0.6818,
+      "recall": 1.0,
+      "f1": 0.8108,
+      "support": 15
+    },
+    "Partial": {
+      "precision": 1.0,
+      "recall": 0.5333,
+      "f1": 0.6957,
+      "support": 15
+    },
+    "Exact": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 15
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Missing",
+      "Partial",
+      "Exact"
+    ],
+    "matrix": [
+      [
+        15,
+        0,
+        0
+      ],
+      [
+        7,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        15
+      ]
+    ]
+  },
+  "cv_calibration": {
+    "n_folds": 5,
+    "oof_brier_score": 0.0878,
+    "oof_ece": 0.2526,
+    "oof_calibrator_accuracy": 0.9556
+  },
+  "errors": [
+    {
+      "pair_id": "CM_17",
+      "domain": "Batteries (H01M)",
+      "section": "Claims",
+      "element_text": "an elastic fluoroelastomer buffer interlayer configured to suppress lithium dendrite growth",
+      "passage_text": "A battery separator coated with a rigid alumina ceramic layer to improve thermal stability during cycling.",
+      "semantic_similarity": 0.2479,
+      "keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Addresses battery interlayer coating, but uses rigid ceramic for thermal stability rather than elastic fluoroelastomer for dendrites."
+    },
+    {
+      "pair_id": "CM_20",
+      "domain": "Telecom (H04W)",
+      "section": "Abstract",
+      "element_text": "a phased-array millimeter-wave transceiver executing adaptive beamforming channel estimation",
+      "passage_text": "A cellular base station uses a fixed omnidirectional antenna to measure signal-to-noise ratio at sub-6 GHz frequencies.",
+      "semantic_similarity": 0.3132,
+      "keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Shares wireless antenna channel measurement, but lacks phased-array mmWave and adaptive beamforming."
+    },
+    {
+      "pair_id": "CM_22",
+      "domain": "Semiconductors (H01L)",
+      "section": "Claims",
+      "element_text": "differential-thickness gate oxide grown over amorphized and non-amorphized silicon regions",
+      "passage_text": "A semiconductor fabrication step deposits a uniform silicon dioxide dielectric film across a planar polysilicon wafer.",
+      "semantic_similarity": 0.3713,
+      "keyword_overlap": 0.125,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [
+        "silicon"
+      ],
+      "rationale": "Shares silicon gate oxide fabrication, but deposits uniform thickness without amorphized selective growth."
+    },
+    {
+      "pair_id": "CM_24",
+      "domain": "Security (H04L)",
+      "section": "Abstract",
+      "element_text": "single-pass block encryption embedding differential message integrity checks inside ciphertext blocks",
+      "passage_text": "A cryptographic network gateway encrypts packets using AES-CBC and appends a separate HMAC-SHA256 tag in a second pass.",
+      "semantic_similarity": 0.3814,
+      "keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Provides block encryption and message integrity, but uses a two-pass separate HMAC rather than single-pass embedded check."
+    },
+    {
+      "pair_id": "CM_25",
+      "domain": "Robotics (B25J)",
+      "section": "Abstract",
+      "element_text": "articulated robotic gripper fingers with tactile force feedback actuators",
+      "passage_text": "A pneumatic suction end-effector lifts flat cardboard boxes using a vacuum pressure switch.",
+      "semantic_similarity": 0.2437,
+      "keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Shares robotic manipulator end-effector grasping, but uses vacuum suction instead of articulated fingers and tactile actuators."
+    },
+    {
+      "pair_id": "CM_26",
+      "domain": "Automotive (B60W)",
+      "section": "Description",
+      "element_text": "solid-state LiDAR 3D point cloud fusion with stereoscopic optical camera frames",
+      "passage_text": "An autonomous vehicle perception unit processes monocular dashboard camera video using convolutional lane detection.",
+      "semantic_similarity": 0.2857,
+      "keyword_overlap": 0.1111,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [
+        "camera"
+      ],
+      "rationale": "Shares autonomous vehicle optical camera perception, but lacks stereoscopic vision and LiDAR 3D point cloud fusion."
+    },
+    {
+      "pair_id": "CM_28",
+      "domain": "Materials (C08G)",
+      "section": "Abstract",
+      "element_text": "water-dispersion polyurethane resin emulsion adhesive with reduced hand tackiness",
+      "passage_text": "A solvent-based epoxy resin bonding agent cures under ultraviolet exposure for structural metal assembly.",
+      "semantic_similarity": 0.3655,
+      "keyword_overlap": 0.125,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [
+        "resin"
+      ],
+      "rationale": "Shares polymer resin adhesive function, but uses UV-cured solvent epoxy instead of aqueous polyurethane emulsion."
+    }
+  ]
+}
