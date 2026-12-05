@@ -1,0 +1,13 @@
+{
+  "date_basis": "publication",
+  "include_undated": false,
+  "queries_evaluated": 30,
+  "queries_skipped_no_cutoff": 0,
+  "queries_skipped_no_precutoff_relevant": 1,
+  "total_raw_relevant_docs": 217,
+  "pre_cutoff_eligible_relevant_docs": 30,
+  "post_cutoff_relevant_docs_excluded": 187,
+  "enforced_max_future_leakage": 0,
+  "unfiltered_max_future_leakage": 1385,
+  "corpus_is_synthetic": true
+}

@@ -1,0 +1,9 @@
+Regime,Method,Queries,Date_Basis,MAP,MAP_95CI,MRR,P@10,Recall@10,nDCG@10,VMRR@10 (%),Future_Leakage_Count,Delta_MAP_vs_BM25_95CI,Raw_p_vs_BM25,Holm_Adj_p
+Temporal Cutoff Enforced (pub <= cutoff),BM25 (Lexical),30,publication,1.0,"1.0000 [1.0000, 1.0000]",1.0,0.1,1.0,1.0,,0,-,Baseline,Baseline
+Temporal Cutoff Enforced (pub <= cutoff),SBERT (Dense),30,publication,1.0,"1.0000 [1.0000, 1.0000]",1.0,0.1,1.0,1.0,,0,"+0.0000 [0.0000, 0.0000]",1.000 (identical),1.000e+00 (ns after holm)
+Temporal Cutoff Enforced (pub <= cutoff),Hybrid Convex (a=0.4),30,publication,1.0,"1.0000 [1.0000, 1.0000]",1.0,0.1,1.0,1.0,,0,"+0.0000 [0.0000, 0.0000]",1.000 (identical),1.000e+00 (ns after holm)
+Temporal Cutoff Enforced (pub <= cutoff),Hybrid RRF (k=60),30,publication,1.0,"1.0000 [1.0000, 1.0000]",1.0,0.1,1.0,1.0,,0,"+0.0000 [0.0000, 0.0000]",1.000 (identical),1.000e+00 (ns after holm)
+Unfiltered Baseline (May Leak Future Pubs),BM25 (Lexical),30,publication,0.6109,"0.6109 [0.5686, 0.6591]",0.927,0.5233,0.7476,0.7431,,1385,-,-,-
+Unfiltered Baseline (May Leak Future Pubs),SBERT (Dense),30,publication,0.676,"0.6760 [0.6500, 0.7027]",0.9611,0.5633,0.8048,0.7908,,1375,-,-,-
+Unfiltered Baseline (May Leak Future Pubs),Hybrid Convex (a=0.4),30,publication,0.6819,"0.6819 [0.6561, 0.7075]",0.9778,0.5633,0.8048,0.8034,,1383,-,-,-
+Unfiltered Baseline (May Leak Future Pubs),Hybrid RRF (k=60),30,publication,0.8922,"0.8922 [0.8747, 0.9096]",1.0,0.68,0.9714,0.9206,,1352,-,-,-
