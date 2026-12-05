@@ -1,0 +1,102 @@
+[
+  {
+    "query_id": "REAL_Q01",
+    "split": "val",
+    "domain": "CleanTech / Fuel Cells",
+    "cpc_class": "H01M",
+    "query": "fuel cell cathode exhaust gas conditioning and liquid barrier membrane",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q02",
+    "split": "val",
+    "domain": "Semiconductors",
+    "cpc_class": "H01L",
+    "query": "semiconductor wafer gate oxide thickness and epitaxial substrate manufacturing",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q03",
+    "split": "val",
+    "domain": "Cybersecurity & Cryptography",
+    "cpc_class": "H04L",
+    "query": "network security encryption with embedded message integrity verification and authentication",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q04",
+    "split": "val",
+    "domain": "MedTech / Surgical Devices",
+    "cpc_class": "A61B",
+    "query": "intravascular surgical catheter and laparoscopic end effector tissue clamp",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q05",
+    "split": "test",
+    "domain": "Optical Networks & Photonics",
+    "cpc_class": "H04B",
+    "query": "passive optical network branch monitoring and light polarization modulation",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q06",
+    "split": "test",
+    "domain": "RF & Wireless Communications",
+    "cpc_class": "H04W",
+    "query": "radio frequency transponder tag rectifier circuit and multi-antenna diversity receiver",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q07",
+    "split": "test",
+    "domain": "Computer Vision & Neural Networks",
+    "cpc_class": "G06N",
+    "query": "neural network image segmentation foreground detection and 3D medical imaging",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q08",
+    "split": "test",
+    "domain": "Automotive & Propulsion",
+    "cpc_class": "F02D",
+    "query": "internal combustion engine hydrogen injection and vehicle exhaust heat recovery",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q09",
+    "split": "test",
+    "domain": "Materials & Polymer Chemistry",
+    "cpc_class": "C08G",
+    "query": "polyurethane emulsion adhesive and polymer foam mechanical stability additives",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  },
+  {
+    "query_id": "REAL_Q10",
+    "split": "test",
+    "domain": "Clean Energy & Thermal Storage",
+    "cpc_class": "F24S",
+    "query": "insulated solar thermal collector heat storage and catalytic hydrogen gas reforming",
+    "corpus_source": "ccdv/patent-classification (local_sanitized)",
+    "is_synthetic": false,
+    "relevance_label_origin": "manual_review_authentic_abstracts"
+  }
+]

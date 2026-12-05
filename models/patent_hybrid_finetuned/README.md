@@ -6,7 +6,7 @@ tags:
 - dense
 - generated_from_trainer
 - dataset_size:30
-- loss:MultipleNegativesRankingLoss
+- loss:LossTrackingLoss
 base_model: sentence-transformers/all-MiniLM-L6-v2
 widget:
 - source_sentence: Smart drinking bottle with capacitive fluid sensors measuring liquid
@@ -176,17 +176,10 @@ print(embeddings.shape)
 # Get the similarity scores for the embeddings
 similarities = model.similarity(embeddings, embeddings)
 print(similarities)
-# tensor([[ 1.0000,  0.8675, -0.0936],
-#         [ 0.8675,  1.0000, -0.0416],
-#         [-0.0936, -0.0416,  1.0000]])
+# tensor([[ 1.0000,  0.8633, -0.0924],
+#         [ 0.8633,  1.0000, -0.0444],
+#         [-0.0924, -0.0444,  1.0000]])
 ```
-<!--
-### Direct Usage (Transformers)
-
-<details><summary>Click to see the direct usage in Transformers</summary>
-
-</details>
--->
 
 <!--
 ### Downstream Usage (Sentence Transformers)
@@ -231,31 +224,18 @@ You can finetune this model on your own dataset.
   | modality | text                                                                              | text                                                                               | text                                                                                |
   | details  | <ul><li>min: 17 tokens</li><li>mean: 21.3 tokens</li><li>max: 25 tokens</li></ul> | <ul><li>min: 73 tokens</li><li>mean: 87.7 tokens</li><li>max: 105 tokens</li></ul> | <ul><li>min: 77 tokens</li><li>mean: 83.63 tokens</li><li>max: 101 tokens</li></ul> |
 * Samples:
-  | sentence_0                                                                                                                      | sentence_1                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | sentence_2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-  |:--------------------------------------------------------------------------------------------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-  | <code>Hardware cryptographic processor accelerating number theoretic transform for lattice Kyber post-quantum encryption</code> | <code>Hardware Cryptographic Accelerator for Post-Quantum Lattice-Based Key Encapsulation (Kyber). A dedicated hardware coprocessor accelerates number theoretic transform (NTT) polynomial multiplications for post-quantum lattice cryptography (CRYSTALS-Kyber). Constant-time modular arithmetic datapaths and randomized side-channel masking prevent differential power analysis and timing leakages during private key operations.</code>                             | <code>Intelligent Battery Management System with Ultrasonic State-of-Charge and Degradation Monitoring. A battery pack management system transmits high-frequency ultrasonic acoustic pulses through individual lithium-ion cells to detect internal structural phase transitions, electrolyte depletion, and mechanical delamination. Time-of-flight acoustic wave velocity measurements provide non-invasive state-of-charge (SoC) and state-of-health (SoH) diagnostics.</code>                                       |
-  | <code>Non-invasive continuous glucose monitor measuring near-infrared laser Raman spectra from skin capillaries</code>          | <code>Non-Invasive Continuous Glucose Monitor Using Multi-Wavelength Optical Raman Spectroscopy. A wrist-worn wearable medical diagnostic device projects polarized multi-wavelength near-infrared lasers into capillary dermis tissue. Inelastically scattered Raman photons are collected by a compact spectrometer, and a machine learning regression model isolates spectral fingerprint signatures of blood glucose from overlapping collagen and albumin noise.</code> | <code>Vision Transformer with Hierarchical Spatial Patch Merging for Real-Time Object Detection. A hierarchical vision transformer extracts multi-scale visual features from digital images by recursively merging adjacent image patches across successive transformer stages. Linear self-attention within shifted windows provides linear computational complexity with respect to image resolution, enabling high-fps bounding box localization and semantic segmentation.</code>                                    |
-  | <code>Solid-state lithium battery using ceramic sulfide electrolyte and silicon nanowire anode to stop dendrites</code>         | <code>Solid-State Lithium Battery with Ceramic Sulfide Electrolyte and Silicon Nanowire Anode. A rechargeable solid-state lithium-metal battery incorporates a ceramic sulfide-based solid electrolyte membrane bonded to a high-capacity silicon nanowire anode and a nickel-cobalt-manganese cathode. An in-situ formed elastic polymer interlayer accommodates volumetric expansion during high-rate charging and prevents lithium dendrite propagation.</code>           | <code>Sparse Multi-Head Attention Neural Network for Efficient Sequence Processing. A transformer-based neural network architecture employs sparse factorized multi-head self-attention mechanisms to process long sequence representations with linear computational complexity. Dedicated memory routing gates dynamically route query tokens to partitioned key-value blocks, drastically reducing quadratic quadratic matrix multiplication overhead while preserving semantic cross-context representations.</code> |
-* Loss: [<code>MultipleNegativesRankingLoss</code>](https://sbert.net/docs/package_reference/sentence_transformer/losses.html#multiplenegativesrankingloss) with these parameters:
-  ```json
-  {
-      "scale": 20.0,
-      "similarity_fct": "cos_sim",
-      "gather_across_devices": false,
-      "directions": [
-          "query_to_doc"
-      ],
-      "partition_mode": "joint",
-      "hardness_mode": null,
-      "hardness_strength": 0.0
-  }
-  ```
+  | sentence_0                                                                                                              | sentence_1                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | sentence_2                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+  |:------------------------------------------------------------------------------------------------------------------------|:----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+  | <code>Solid-state lithium battery using ceramic sulfide electrolyte and silicon nanowire anode to stop dendrites</code> | <code>Solid-State Lithium Battery with Ceramic Sulfide Electrolyte and Silicon Nanowire Anode. A rechargeable solid-state lithium-metal battery incorporates a ceramic sulfide-based solid electrolyte membrane bonded to a high-capacity silicon nanowire anode and a nickel-cobalt-manganese cathode. An in-situ formed elastic polymer interlayer accommodates volumetric expansion during high-rate charging and prevents lithium dendrite propagation.</code>                | <code>Vision Transformer with Hierarchical Spatial Patch Merging for Real-Time Object Detection. A hierarchical vision transformer extracts multi-scale visual features from digital images by recursively merging adjacent image patches across successive transformer stages. Linear self-attention within shifted windows provides linear computational complexity with respect to image resolution, enabling high-fps bounding box localization and semantic segmentation.</code>                                    |
+  | <code>Autonomous vehicle sensor fusion integrating solid-state lidar radar and camera images into bird eye view</code>  | <code>Multi-Modal Sensor Fusion of Solid-State LiDAR, Radar, and Optical Cameras for Autonomous Driving. An autonomous vehicle perception system fuses dense 3D point clouds from solid-state LiDAR, doppler radar velocity vectors, and high-dynamic-range RGB camera imagery into a unified bird's-eye-view (BEV) temporal feature grid. Deep neural cross-attention networks track occluded pedestrians, predict vehicle trajectories, and detect unmapped road debris.</code> | <code>Federated Edge Learning with Differential Privacy and Quantized Gradient Synchronization. A decentralized federated machine learning framework enables distributed edge devices to cooperatively train deep neural networks without transmitting raw user data. Local models compute parameter gradients, inject calibrated differential privacy noise, and apply adaptive 4-bit quantization before synchronizing with a central parameter aggregator.</code>                                                     |
+  | <code>Autonomous vehicle sensor fusion integrating solid-state lidar radar and camera images into bird eye view</code>  | <code>Multi-Modal Sensor Fusion of Solid-State LiDAR, Radar, and Optical Cameras for Autonomous Driving. An autonomous vehicle perception system fuses dense 3D point clouds from solid-state LiDAR, doppler radar velocity vectors, and high-dynamic-range RGB camera imagery into a unified bird's-eye-view (BEV) temporal feature grid. Deep neural cross-attention networks track occluded pedestrians, predict vehicle trajectories, and detect unmapped road debris.</code> | <code>Sparse Multi-Head Attention Neural Network for Efficient Sequence Processing. A transformer-based neural network architecture employs sparse factorized multi-head self-attention mechanisms to process long sequence representations with linear computational complexity. Dedicated memory routing gates dynamically route query tokens to partitioned key-value blocks, drastically reducing quadratic quadratic matrix multiplication overhead while preserving semantic cross-context representations.</code> |
+* Loss: <code>trainer.LossTrackingLoss</code>
 
 ### Training Hyperparameters
 #### Non-Default Hyperparameters
 
 - `per_device_train_batch_size`: 4
-- `num_train_epochs`: 1
+- `num_train_epochs`: 2
 - `disable_tqdm`: True
 - `per_device_eval_batch_size`: 4
 - `multi_dataset_batch_sampler`: round_robin
@@ -264,7 +244,7 @@ You can finetune this model on your own dataset.
 <details><summary>Click to expand</summary>
 
 - `per_device_train_batch_size`: 4
-- `num_train_epochs`: 1
+- `num_train_epochs`: 2
 - `max_steps`: -1
 - `learning_rate`: 5e-05
 - `lr_scheduler_type`: linear
@@ -286,6 +266,8 @@ You can finetune this model on your own dataset.
 - `bf16_full_eval`: False
 - `fp16_full_eval`: False
 - `tf32`: None
+- `activation_checkpointing`: False
+- `activation_checkpointing_kwargs`: None
 - `gradient_checkpointing`: False
 - `gradient_checkpointing_kwargs`: None
 - `torch_compile`: False
@@ -368,15 +350,15 @@ You can finetune this model on your own dataset.
 </details>
 
 ### Training Time
-- **Training**: 14.0 seconds
+- **Training**: 38.6 seconds
 
 ### Framework Versions
-- Python: 3.14.4
-- Sentence Transformers: 6.2.0
-- Transformers: 5.22.2
+- Python: 3.12.10
+- Sentence Transformers: 6.3.0
+- Transformers: 5.26.0
 - PyTorch: 2.15.0+cpu
-- Accelerate: 1.15.0
-- Datasets: 5.1.0
+- Accelerate: 1.16.0
+- Datasets: 5.2.0
 - Tokenizers: 0.23.3
 
 ## Additional Resources
@@ -401,19 +383,6 @@ You can finetune this model on your own dataset.
     year = "2019",
     publisher = "Association for Computational Linguistics",
     url = "https://arxiv.org/abs/1908.10084",
-}
-```
-
-#### MultipleNegativesRankingLoss
-```bibtex
-@misc{oord2019representationlearningcontrastivepredictive,
-      title={Representation Learning with Contrastive Predictive Coding},
-      author={Aaron van den Oord and Yazhe Li and Oriol Vinyals},
-      year={2019},
-      eprint={1807.03748},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/1807.03748},
 }
 ```
 

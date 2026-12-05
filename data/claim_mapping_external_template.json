@@ -1,0 +1,21 @@
+{
+  "dataset_name": "External Independently Reviewed Claim-Mapping Validation Set",
+  "version": "1.0",
+  "evidence_origin": "EXTERNAL_INDEPENDENT_HUMAN_REVIEW",
+  "independently_human_reviewed": true,
+  "review_status": "pending_external_annotations",
+  "provenance_note": "Populate 'examples' with independent patent-examiner labeled (element_text, passage_text, label, reviewer_id) records from external authentic patents that do not overlap with data/claim_mapping_validation_dataset.json.",
+  "entry_schema": {
+    "pair_id": "EXT_CM_01",
+    "patent_id": "Verified publication number (e.g. US20160000123A1)",
+    "domain": "CPC/IPC section",
+    "section": "Abstract | Claims | Description",
+    "element_text": "Claim limitation phrase (must not overlap internal 120-pair element_text)",
+    "passage_text": "Authentic patent passage",
+    "label": "Exact | Partial | Missing",
+    "reviewer_id": "Non-empty independent human reviewer ID (e.g. examiner_1)",
+    "review_status": "human_reviewed",
+    "rationale": "Brief technical justification"
+  },
+  "examples": []
+}

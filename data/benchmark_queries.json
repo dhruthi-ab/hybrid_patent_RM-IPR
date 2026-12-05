@@ -1,132 +1,1042 @@
 [
   {
-    "query_id": "Q1_TRANSFORMER_EFFICIENCY",
+    "query_id": "Q01_SPARSE_TRANSFORMER",
     "query": "Sparse multi-head attention neural network reducing quadratic complexity with memory routing gates",
     "domain": "AI & Computing",
+    "cpc_class": "G06N 3/08",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US10872291B2",
+    "split": "val",
     "relevant_ids": [
       "US10872291B2",
-      "US10872291B2",
-      "US11601128B2",
-      "US11602256B2",
-      "US11603384B2",
-      "US11604512B2"
-    ]
+      "SYN-VAR-0027",
+      "SYN-VAR-0054",
+      "SYN-VAR-0081",
+      "SYN-VAR-0108",
+      "SYN-VAR-0135",
+      "SYN-VAR-0162"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q2_FEDERATED_EDGE_PRIVACY",
+    "query_id": "Q02_FEDERATED_EDGE_PRIVACY",
     "query": "Decentralized federated machine learning on edge devices with differential privacy and gradient quantization",
     "domain": "AI & Computing",
+    "cpc_class": "G06N 3/098",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11200492B1",
+    "split": "val",
     "relevant_ids": [
       "US11200492B1",
-      "US11200492B1",
-      "US11601175B2",
-      "US11602303B2",
-      "US11603431B2",
-      "US11604559B2"
-    ]
+      "SYN-VAR-0028",
+      "SYN-VAR-0055",
+      "SYN-VAR-0082",
+      "SYN-VAR-0109",
+      "SYN-VAR-0136",
+      "SYN-VAR-0163"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q3_SOLID_STATE_BATTERY",
+    "query_id": "Q03_VISION_TRANSFORMER",
+    "query": "Hierarchical vision transformer with shifted window attention for real-time bounding box object detection",
+    "domain": "AI & Computing",
+    "cpc_class": "G06V 10/82",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11481630B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11481630B2",
+      "SYN-VAR-0029",
+      "SYN-VAR-0056",
+      "SYN-VAR-0083",
+      "SYN-VAR-0110",
+      "SYN-VAR-0137",
+      "SYN-VAR-0164"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q04_CONTRASTIVE_EMBEDDINGS",
+    "query": "Contrastive representation learning aligning natural language text with visual images using InfoNCE loss",
+    "domain": "AI & Computing",
+    "cpc_class": "G06N 3/045",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11593674B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11593674B2",
+      "SYN-VAR-0030",
+      "SYN-VAR-0057",
+      "SYN-VAR-0084",
+      "SYN-VAR-0111",
+      "SYN-VAR-0138",
+      "SYN-VAR-0165"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q05_SPIKING_NEUROMORPHIC",
+    "query": "Neuromorphic computing core implementing spike-timing-dependent plasticity on memristive crossbar array",
+    "domain": "AI & Computing",
+    "cpc_class": "G06N 3/063",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11687799B1",
+    "split": "test",
+    "relevant_ids": [
+      "US11687799B1",
+      "SYN-VAR-0031",
+      "SYN-VAR-0058",
+      "SYN-VAR-0085",
+      "SYN-VAR-0112",
+      "SYN-VAR-0139",
+      "SYN-VAR-0166"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q06_LINEAR_ATTENTION_FACTOR",
+    "query": "Factorized attention matrix multiplication routing query tokens to memory blocks in linear time",
+    "domain": "AI & Computing",
+    "cpc_class": "G06N 3/08",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US10872291B2",
+    "split": "val",
+    "relevant_ids": [
+      "US10872291B2",
+      "SYN-VAR-0027",
+      "SYN-VAR-0054",
+      "SYN-VAR-0081",
+      "SYN-VAR-0108",
+      "SYN-VAR-0135",
+      "SYN-VAR-0162"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q07_EDGE_GRADIENT_QUANT",
+    "query": "Client-side private model training aggregating quantized 4-bit gradients with Gaussian noise injection",
+    "domain": "AI & Computing",
+    "cpc_class": "G06N 3/098",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11200492B1",
+    "split": "val",
+    "relevant_ids": [
+      "US11200492B1",
+      "SYN-VAR-0028",
+      "SYN-VAR-0055",
+      "SYN-VAR-0082",
+      "SYN-VAR-0109",
+      "SYN-VAR-0136",
+      "SYN-VAR-0163"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q08_SOLID_STATE_BATTERY",
     "query": "Solid-state lithium battery using ceramic sulfide electrolyte and silicon nanowire anode to stop dendrites",
     "domain": "Clean Energy",
+    "cpc_class": "H01M 10/0562",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US10985412B2",
+    "split": "test",
     "relevant_ids": [
       "US10985412B2",
-      "US10985412B2",
-      "US11601363B2",
-      "US11602491B2",
-      "US11603619B2",
-      "US11604747B2"
-    ]
+      "SYN-VAR-0032",
+      "SYN-VAR-0059",
+      "SYN-VAR-0086",
+      "SYN-VAR-0113",
+      "SYN-VAR-0140",
+      "SYN-VAR-0167"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q4_ULTRASONIC_BATTERY_SOH",
+    "query_id": "Q09_ULTRASONIC_BATTERY_SOH",
     "query": "Battery management system using high-frequency ultrasonic transducers to measure state of charge and degradation",
     "domain": "Clean Energy",
+    "cpc_class": "H01M 10/48",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11183719B2",
+    "split": "val",
     "relevant_ids": [
       "US11183719B2",
-      "US11183719B2",
-      "US11601410B2",
-      "US11602538B2",
-      "US11603666B2",
-      "US11604794B2"
-    ]
+      "SYN-VAR-0033",
+      "SYN-VAR-0060",
+      "SYN-VAR-0087",
+      "SYN-VAR-0114",
+      "SYN-VAR-0141",
+      "SYN-VAR-0168"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q5_AUTONOMOUS_VEHICLE_FUSION",
+    "query_id": "Q10_BIDIRECTIONAL_V2G",
+    "query": "Vehicle-to-grid bidirectional inverter providing reactive power support with fast anti-islanding disconnect",
+    "domain": "Clean Energy",
+    "cpc_class": "H02J 7/00",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11394208B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11394208B2",
+      "SYN-VAR-0034",
+      "SYN-VAR-0061",
+      "SYN-VAR-0088",
+      "SYN-VAR-0115",
+      "SYN-VAR-0142",
+      "SYN-VAR-0169"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q11_PEROVSKITE_TANDEM_PV",
+    "query": "Tandem solar cell with metal-halide perovskite top layer and textured silicon bottom layer with ITO layer",
+    "domain": "Clean Energy",
+    "cpc_class": "H01L 31/078",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11575089B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11575089B2",
+      "SYN-VAR-0035",
+      "SYN-VAR-0062",
+      "SYN-VAR-0089",
+      "SYN-VAR-0116",
+      "SYN-VAR-0143",
+      "SYN-VAR-0170"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q12_DIRECT_AMMONIA_SOFC",
+    "query": "Solid oxide fuel cell with nickel-yttria stabilized zirconia cermet anode operating directly on vaporized ammonia",
+    "domain": "Clean Energy",
+    "cpc_class": "H01M 8/12",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11710977B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11710977B2",
+      "SYN-VAR-0036",
+      "SYN-VAR-0063",
+      "SYN-VAR-0090",
+      "SYN-VAR-0117",
+      "SYN-VAR-0144",
+      "SYN-VAR-0171"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q13_SULFIDE_CERAMIC_SEPARATOR",
+    "query": "Rechargeable lithium cell with lithium phosphorus sulfide ceramic separator and fluoroelastomer buffer layer",
+    "domain": "Clean Energy",
+    "cpc_class": "H01M 10/0562",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US10985412B2",
+    "split": "test",
+    "relevant_ids": [
+      "US10985412B2",
+      "SYN-VAR-0032",
+      "SYN-VAR-0059",
+      "SYN-VAR-0086",
+      "SYN-VAR-0113",
+      "SYN-VAR-0140",
+      "SYN-VAR-0167"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q14_ACOUSTIC_TOF_BATTERY",
+    "query": "Piezoelectric pulser-receiver measuring time-of-flight acoustic wave attenuation to monitor battery mechanical health",
+    "domain": "Clean Energy",
+    "cpc_class": "H01M 10/48",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11183719B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11183719B2",
+      "SYN-VAR-0033",
+      "SYN-VAR-0060",
+      "SYN-VAR-0087",
+      "SYN-VAR-0114",
+      "SYN-VAR-0141",
+      "SYN-VAR-0168"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q15_AUTONOMOUS_VEHICLE_FUSION",
     "query": "Autonomous vehicle sensor fusion integrating solid-state lidar radar and camera images into bird eye view",
     "domain": "Autonomous Vehicles",
+    "cpc_class": "B60W 30/095",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11048261B2",
+    "split": "val",
     "relevant_ids": [
       "US11048261B2",
-      "US11048261B2",
-      "US11601551B2",
-      "US11602679B2",
-      "US11603807B2",
-      "US11604935B2"
-    ]
+      "SYN-VAR-0037",
+      "SYN-VAR-0064",
+      "SYN-VAR-0091",
+      "SYN-VAR-0118",
+      "SYN-VAR-0145",
+      "SYN-VAR-0172"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q6_SOFT_ROBOTIC_GRIPPER",
+    "query_id": "Q16_SOFT_ROBOTIC_GRIPPER",
     "query": "Pneumatic soft robotic gripper fingers with embedded piezoresistive tactile sensors for delicate handling",
     "domain": "Robotics",
+    "cpc_class": "B25J 15/12",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11273551B2",
+    "split": "test",
     "relevant_ids": [
       "US11273551B2",
-      "US11273551B2",
-      "US11601598B2",
-      "US11602726B2",
-      "US11603854B2",
-      "US11604982B2"
-    ]
+      "SYN-VAR-0038",
+      "SYN-VAR-0065",
+      "SYN-VAR-0092",
+      "SYN-VAR-0119",
+      "SYN-VAR-0146",
+      "SYN-VAR-0173"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q7_RAMAN_GLUCOSE_MONITOR",
+    "query_id": "Q17_DRONE_COLLISION_AVOIDANCE",
+    "query": "Autonomous UAV obstacle evasion using stereoscopic camera optical flow divergence and model predictive control",
+    "domain": "Autonomous Vehicles",
+    "cpc_class": "B64C 39/02",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11385652B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11385652B2",
+      "SYN-VAR-0039",
+      "SYN-VAR-0066",
+      "SYN-VAR-0093",
+      "SYN-VAR-0120",
+      "SYN-VAR-0147",
+      "SYN-VAR-0174"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q18_AGV_DECENTRALIZED_FLEET",
+    "query": "Warehouse automated guided vehicle coordination negotiating conflict-free intersection trajectories peer-to-peer",
+    "domain": "Robotics",
+    "cpc_class": "B65G 1/04",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11623350B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11623350B2",
+      "SYN-VAR-0040",
+      "SYN-VAR-0067",
+      "SYN-VAR-0094",
+      "SYN-VAR-0121",
+      "SYN-VAR-0148",
+      "SYN-VAR-0175"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q19_LIDAR_BEV_TRANSFORMER",
+    "query": "Deep transformer cross-attention network converting 3D LiDAR point clouds and camera feeds into BEV grid",
+    "domain": "Autonomous Vehicles",
+    "cpc_class": "B60W 30/095",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11048261B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11048261B2",
+      "SYN-VAR-0037",
+      "SYN-VAR-0064",
+      "SYN-VAR-0091",
+      "SYN-VAR-0118",
+      "SYN-VAR-0145",
+      "SYN-VAR-0172"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q20_TACTILE_ELASTOMER_SENSOR",
+    "query": "Silicone pneumatic robotic finger with embedded flexible 3D-printed pressure sensor mesh for grip modulation",
+    "domain": "Robotics",
+    "cpc_class": "B25J 15/12",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11273551B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11273551B2",
+      "SYN-VAR-0038",
+      "SYN-VAR-0065",
+      "SYN-VAR-0092",
+      "SYN-VAR-0119",
+      "SYN-VAR-0146",
+      "SYN-VAR-0173"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q21_RAMAN_GLUCOSE_MONITOR",
     "query": "Non-invasive continuous glucose monitor measuring near-infrared laser Raman spectra from skin capillaries",
     "domain": "Medical Devices",
+    "cpc_class": "A61B 5/14532",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US10842404B2",
+    "split": "test",
     "relevant_ids": [
       "US10842404B2",
-      "US10842404B2",
-      "US11601692B2",
-      "US11602820B2",
-      "US11603948B2",
-      "US11605076B2"
-    ]
+      "SYN-VAR-0041",
+      "SYN-VAR-0068",
+      "SYN-VAR-0095",
+      "SYN-VAR-0122",
+      "SYN-VAR-0149",
+      "SYN-VAR-0176"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q8_LIPID_NANOPARTICLE_MRNA",
+    "query_id": "Q22_LIPID_NANOPARTICLE_MRNA",
     "query": "Lipid nanoparticle formulation encapsulating mRNA with ionizable lipids and PEG for cellular delivery",
     "domain": "Biotech",
+    "cpc_class": "A61K 9/51",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11229699B2",
+    "split": "val",
     "relevant_ids": [
       "US11229699B2",
-      "US11229699B2",
-      "US11601739B2",
-      "US11602867B2",
-      "US11603995B2",
-      "US11605123B2"
-    ]
+      "SYN-VAR-0042",
+      "SYN-VAR-0069",
+      "SYN-VAR-0096",
+      "SYN-VAR-0123",
+      "SYN-VAR-0150",
+      "SYN-VAR-0177"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q9_SMART_HYDRATION_BOTTLE",
+    "query_id": "Q23_IMPLANT_BRAIN_INTERFACE",
+    "query": "Biocompatible brain-computer interface implant with flexible microelectrode shanks and inductive power charging",
+    "domain": "Medical Devices",
+    "cpc_class": "A61B 5/04",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11311239B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11311239B2",
+      "SYN-VAR-0043",
+      "SYN-VAR-0070",
+      "SYN-VAR-0097",
+      "SYN-VAR-0124",
+      "SYN-VAR-0151",
+      "SYN-VAR-0178"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q24_SMART_HYDRATION_BOTTLE",
     "query": "Smart drinking bottle with capacitive fluid sensors measuring liquid volume and sending drinking reminders",
     "domain": "Consumer Health",
+    "cpc_class": "A47G 19/22",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11497426B2",
+    "split": "val",
     "relevant_ids": [
       "US11497426B2",
-      "US11497426B2",
-      "US11601833B2",
-      "US11602961B2",
-      "US11604089B2",
-      "US11605217B2"
-    ]
+      "SYN-VAR-0044",
+      "SYN-VAR-0071",
+      "SYN-VAR-0098",
+      "SYN-VAR-0125",
+      "SYN-VAR-0152",
+      "SYN-VAR-0179"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   },
   {
-    "query_id": "Q10_POST_QUANTUM_CRYPTO",
-    "query": "Hardware cryptographic processor accelerating number theoretic transform for lattice Kyber post-quantum encryption",
+    "query_id": "Q25_DERMIS_OPTICAL_SPECTROMETRY",
+    "query": "Laser diode spectrometer detecting backscattered Raman emission fingerprints of blood glucose through skin",
+    "domain": "Medical Devices",
+    "cpc_class": "A61B 5/14532",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US10842404B2",
+    "split": "test",
+    "relevant_ids": [
+      "US10842404B2",
+      "SYN-VAR-0041",
+      "SYN-VAR-0068",
+      "SYN-VAR-0095",
+      "SYN-VAR-0122",
+      "SYN-VAR-0149",
+      "SYN-VAR-0176"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q26_IONIZABLE_LIPID_TRANSFECTION",
+    "query": "Nanoparticle composition comprising ionizable amine lipid and encapsulated mRNA encoding polypeptide antigen",
+    "domain": "Biotech",
+    "cpc_class": "A61K 9/51",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11229699B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11229699B2",
+      "SYN-VAR-0042",
+      "SYN-VAR-0069",
+      "SYN-VAR-0096",
+      "SYN-VAR-0123",
+      "SYN-VAR-0150",
+      "SYN-VAR-0177"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q27_NEURAL_CMOS_TELEMETRY",
+    "query": "Flexible polyimide substrate supporting microelectrode recording sites and integrated CMOS spike amplifier circuits",
+    "domain": "Medical Devices",
+    "cpc_class": "A61B 5/04",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11311239B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11311239B2",
+      "SYN-VAR-0043",
+      "SYN-VAR-0070",
+      "SYN-VAR-0097",
+      "SYN-VAR-0124",
+      "SYN-VAR-0151",
+      "SYN-VAR-0178"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q28_CAPACITIVE_FLUID_VESSEL",
+    "query": "Insulated drinking vessel with longitudinal capacitive sensors detecting fluid level and optical pulse oximetry",
+    "domain": "Consumer Health",
+    "cpc_class": "A47G 19/22",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US11497426B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11497426B2",
+      "SYN-VAR-0044",
+      "SYN-VAR-0071",
+      "SYN-VAR-0098",
+      "SYN-VAR-0125",
+      "SYN-VAR-0152",
+      "SYN-VAR-0179"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q29_MASSIVE_MIMO_BEAMFORMING",
+    "query": "Active antenna array base station performing hybrid analog-digital beamforming with deep learning channel estimation",
+    "domain": "Telecommunications",
+    "cpc_class": "H04B 7/0456",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11082103B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11082103B2",
+      "SYN-VAR-0045",
+      "SYN-VAR-0072",
+      "SYN-VAR-0099",
+      "SYN-VAR-0126",
+      "SYN-VAR-0153",
+      "SYN-VAR-0180"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q30_QUANTUM_KEY_DISTRIBUTION",
+    "query": "Quantum key distribution system compensating polarization birefringence drift across telecom optical fiber",
+    "domain": "Telecommunications",
+    "cpc_class": "H04L 9/0852",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11343007B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11343007B2",
+      "SYN-VAR-0046",
+      "SYN-VAR-0073",
+      "SYN-VAR-0100",
+      "SYN-VAR-0127",
+      "SYN-VAR-0154",
+      "SYN-VAR-0181"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q31_RECONFIGURABLE_METASURFACE",
+    "query": "Reconfigurable intelligent surface with varactor-tuned metamaterial unit cells steering terahertz radio signals",
+    "domain": "Telecommunications",
+    "cpc_class": "H04B 7/06",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11695462B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11695462B2",
+      "SYN-VAR-0047",
+      "SYN-VAR-0074",
+      "SYN-VAR-0101",
+      "SYN-VAR-0128",
+      "SYN-VAR-0155",
+      "SYN-VAR-0182"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q32_MILLIMETER_WAVE_CSI",
+    "query": "Convolutional neural network estimating millimeter-wave channel state information from compressed pilot signals",
+    "domain": "Telecommunications",
+    "cpc_class": "H04B 7/0456",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11082103B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11082103B2",
+      "SYN-VAR-0045",
+      "SYN-VAR-0072",
+      "SYN-VAR-0099",
+      "SYN-VAR-0126",
+      "SYN-VAR-0153",
+      "SYN-VAR-0180"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q33_ENTANGLED_PHOTON_CRYPTO",
+    "query": "Pulsed single-photon laser terminal with electro-optic phase modulators maintaining low quantum bit error rate",
+    "domain": "Telecommunications",
+    "cpc_class": "H04L 9/0852",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11343007B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11343007B2",
+      "SYN-VAR-0046",
+      "SYN-VAR-0073",
+      "SYN-VAR-0100",
+      "SYN-VAR-0127",
+      "SYN-VAR-0154",
+      "SYN-VAR-0181"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q34_GRAPHENE_DESALINATION",
+    "query": "Cross-linked graphene oxide nanocomposite membrane with laminar nano-capillary channels for water desalination",
+    "domain": "Materials Science",
+    "cpc_class": "B01D 71/021",
+    "ipc_section": "C - Chemistry & Metallurgy",
+    "family_id": "FAM:US11028003B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11028003B2",
+      "SYN-VAR-0048",
+      "SYN-VAR-0075",
+      "SYN-VAR-0102",
+      "SYN-VAR-0129",
+      "SYN-VAR-0156",
+      "SYN-VAR-0183"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q35_MOF_CARBON_CAPTURE",
+    "query": "Amine-functionalized metal-organic framework honeycomb monolith for direct ambient air carbon dioxide capture",
+    "domain": "Environmental",
+    "cpc_class": "B01J 20/226",
+    "ipc_section": "C - Chemistry & Metallurgy",
+    "family_id": "FAM:US11420165B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11420165B2",
+      "SYN-VAR-0049",
+      "SYN-VAR-0076",
+      "SYN-VAR-0103",
+      "SYN-VAR-0130",
+      "SYN-VAR-0157",
+      "SYN-VAR-0184"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q36_LAMINAR_SIEVING_MEMBRANE",
+    "query": "Polymeric substrate coated with laminated graphene oxide sheets crosslinked by diamines for 1 nm sieving channels",
+    "domain": "Materials Science",
+    "cpc_class": "B01D 71/021",
+    "ipc_section": "C - Chemistry & Metallurgy",
+    "family_id": "FAM:US11028003B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11028003B2",
+      "SYN-VAR-0048",
+      "SYN-VAR-0075",
+      "SYN-VAR-0102",
+      "SYN-VAR-0129",
+      "SYN-VAR-0156",
+      "SYN-VAR-0183"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q37_DIRECT_AIR_CO2_DESORPTION",
+    "query": "Structured MOF contactor releasing pure carbon dioxide gas under low-temperature steam desorption below 100 C",
+    "domain": "Environmental",
+    "cpc_class": "B01J 20/226",
+    "ipc_section": "C - Chemistry & Metallurgy",
+    "family_id": "FAM:US11420165B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11420165B2",
+      "SYN-VAR-0049",
+      "SYN-VAR-0076",
+      "SYN-VAR-0103",
+      "SYN-VAR-0130",
+      "SYN-VAR-0157",
+      "SYN-VAR-0184"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q38_WIND_TURBINE_MICROTAB",
+    "query": "Offshore wind turbine rotor blade with electro-mechanical microtabs and trailing edge flaps to alleviate load spikes",
+    "domain": "Mechanical",
+    "cpc_class": "F03D 1/06",
+    "ipc_section": "F - Mechanical Engineering",
+    "family_id": "FAM:US10920743B2",
+    "split": "val",
+    "relevant_ids": [
+      "US10920743B2",
+      "SYN-VAR-0050",
+      "SYN-VAR-0077",
+      "SYN-VAR-0104",
+      "SYN-VAR-0131",
+      "SYN-VAR-0158",
+      "SYN-VAR-0185"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q39_MAGNETIC_LEV_COMPRESSOR",
+    "query": "Centrifugal refrigerant turbo-compressor supported by five-axis active magnetic bearings with sensorless position control",
+    "domain": "Mechanical",
+    "cpc_class": "F04D 29/058",
+    "ipc_section": "F - Mechanical Engineering",
+    "family_id": "FAM:US11193504B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11193504B2",
+      "SYN-VAR-0051",
+      "SYN-VAR-0078",
+      "SYN-VAR-0105",
+      "SYN-VAR-0132",
+      "SYN-VAR-0159",
+      "SYN-VAR-0186"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q40_BLADE_FIBER_STRAIN_DAMPING",
+    "query": "Fiber-optic strain gauge closed-loop control modulating aerodynamic microtabs against ocean wind turbulence",
+    "domain": "Mechanical",
+    "cpc_class": "F03D 1/06",
+    "ipc_section": "F - Mechanical Engineering",
+    "family_id": "FAM:US10920743B2",
+    "split": "val",
+    "relevant_ids": [
+      "US10920743B2",
+      "SYN-VAR-0050",
+      "SYN-VAR-0077",
+      "SYN-VAR-0104",
+      "SYN-VAR-0131",
+      "SYN-VAR-0158",
+      "SYN-VAR-0185"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q41_AMB_SENSORLESS_TOUCHDOWN",
+    "query": "High-frequency back-EMF estimation algorithm detecting rotor shaft eccentricity without physical displacement probes",
+    "domain": "Mechanical",
+    "cpc_class": "F04D 29/058",
+    "ipc_section": "F - Mechanical Engineering",
+    "family_id": "FAM:US11193504B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11193504B2",
+      "SYN-VAR-0051",
+      "SYN-VAR-0078",
+      "SYN-VAR-0105",
+      "SYN-VAR-0132",
+      "SYN-VAR-0159",
+      "SYN-VAR-0186"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q42_POST_QUANTUM_LATTICE",
+    "query": "Hardware cryptographic accelerator executing number theoretic transform modular arithmetic for Kyber lattice key exchange",
     "domain": "Cybersecurity",
+    "cpc_class": "G06F 21/72",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11165565B2",
+    "split": "test",
     "relevant_ids": [
       "US11165565B2",
+      "SYN-VAR-0052",
+      "SYN-VAR-0079",
+      "SYN-VAR-0106",
+      "SYN-VAR-0133",
+      "SYN-VAR-0160",
+      "SYN-VAR-0187"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q43_SCADA_GRAPH_ANOMALY",
+    "query": "Industrial SCADA network intrusion detection converting telemetry into dynamic graphs analyzed by graph neural networks",
+    "domain": "Cybersecurity",
+    "cpc_class": "H04L 63/1425",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11552973B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11552973B2",
+      "SYN-VAR-0053",
+      "SYN-VAR-0080",
+      "SYN-VAR-0107",
+      "SYN-VAR-0134",
+      "SYN-VAR-0161",
+      "SYN-VAR-0188"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q44_CONSTANT_TIME_NTT_COPROCESSOR",
+    "query": "Cryptographic modular arithmetic processing core with randomized side-channel masking resisting power analysis",
+    "domain": "Cybersecurity",
+    "cpc_class": "G06F 21/72",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11165565B2",
+    "split": "test",
+    "relevant_ids": [
       "US11165565B2",
-      "US11602162B2",
-      "US11603290B2",
-      "US11604418B2",
-      "US11605546B2"
-    ]
+      "SYN-VAR-0052",
+      "SYN-VAR-0079",
+      "SYN-VAR-0106",
+      "SYN-VAR-0133",
+      "SYN-VAR-0160",
+      "SYN-VAR-0187"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q45_PLC_ANOMALY_DETECTION",
+    "query": "Graph attention network evaluating industrial command packet flows between substations to detect MITM attacks",
+    "domain": "Cybersecurity",
+    "cpc_class": "H04L 63/1425",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11552973B2",
+    "split": "val",
+    "relevant_ids": [
+      "US11552973B2",
+      "SYN-VAR-0053",
+      "SYN-VAR-0080",
+      "SYN-VAR-0107",
+      "SYN-VAR-0134",
+      "SYN-VAR-0161",
+      "SYN-VAR-0188"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q46_BATTERY_DENDRITE_SUPPRESSION",
+    "query": "Electrolyte interface layer suppressing lithium metal dendrite growth in high-rate rechargeable cells",
+    "domain": "Clean Energy",
+    "cpc_class": "H01M 10/0562",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US10985412B2",
+    "split": "test",
+    "relevant_ids": [
+      "US10985412B2",
+      "SYN-VAR-0032",
+      "SYN-VAR-0059",
+      "SYN-VAR-0086",
+      "SYN-VAR-0113",
+      "SYN-VAR-0140",
+      "SYN-VAR-0167"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q47_TACTILE_PRODUCE_GRASPING",
+    "query": "Elastomeric soft gripper fingers modulating fluid pressure to prevent bruising during delicate fruit handling",
+    "domain": "Robotics",
+    "cpc_class": "B25J 15/12",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11273551B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11273551B2",
+      "SYN-VAR-0038",
+      "SYN-VAR-0065",
+      "SYN-VAR-0092",
+      "SYN-VAR-0119",
+      "SYN-VAR-0146",
+      "SYN-VAR-0173"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q48_OPTICAL_GLUCOSE_REGRESSION",
+    "query": "Machine learning regression separating glucose absorption signatures from skin albumin and water interference",
+    "domain": "Medical Devices",
+    "cpc_class": "A61B 5/14532",
+    "ipc_section": "A - Human Necessities",
+    "family_id": "FAM:US10842404B2",
+    "split": "test",
+    "relevant_ids": [
+      "US10842404B2",
+      "SYN-VAR-0041",
+      "SYN-VAR-0068",
+      "SYN-VAR-0095",
+      "SYN-VAR-0122",
+      "SYN-VAR-0149",
+      "SYN-VAR-0176"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q49_METASURFACE_TERAHERTZ_STEERING",
+    "query": "Varactor diode phase modulation focusing high-frequency carrier waves around building obstructions",
+    "domain": "Telecommunications",
+    "cpc_class": "H04B 7/06",
+    "ipc_section": "H - Electricity",
+    "family_id": "FAM:US11695462B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11695462B2",
+      "SYN-VAR-0047",
+      "SYN-VAR-0074",
+      "SYN-VAR-0101",
+      "SYN-VAR-0128",
+      "SYN-VAR-0155",
+      "SYN-VAR-0182"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q50_MOF_DESORPTION_REGENERATION",
+    "query": "Low thermal energy regeneration of chemi-adsorbed CO2 molecules using atmospheric monolith contactors",
+    "domain": "Environmental",
+    "cpc_class": "B01J 20/226",
+    "ipc_section": "C - Chemistry & Metallurgy",
+    "family_id": "FAM:US11420165B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11420165B2",
+      "SYN-VAR-0049",
+      "SYN-VAR-0076",
+      "SYN-VAR-0103",
+      "SYN-VAR-0130",
+      "SYN-VAR-0157",
+      "SYN-VAR-0184"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q51_LATTICE_SIDE_CHANNEL_MASKING",
+    "query": "Pseudo-random noise injection into polynomial multiplication registers preventing cryptographic key leakage",
+    "domain": "Cybersecurity",
+    "cpc_class": "G06F 21/72",
+    "ipc_section": "G - Physics & Computing",
+    "family_id": "FAM:US11165565B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11165565B2",
+      "SYN-VAR-0052",
+      "SYN-VAR-0079",
+      "SYN-VAR-0106",
+      "SYN-VAR-0133",
+      "SYN-VAR-0160",
+      "SYN-VAR-0187"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
+  },
+  {
+    "query_id": "Q52_DECENTRALIZED_AGV_RESERVATION",
+    "query": "Space-time reservation routing on mobile robot fleets eliminating deadlock without central dispatch servers",
+    "domain": "Robotics",
+    "cpc_class": "B65G 1/04",
+    "ipc_section": "B - Transporting & Operations",
+    "family_id": "FAM:US11623350B2",
+    "split": "test",
+    "relevant_ids": [
+      "US11623350B2",
+      "SYN-VAR-0040",
+      "SYN-VAR-0067",
+      "SYN-VAR-0094",
+      "SYN-VAR-0121",
+      "SYN-VAR-0148",
+      "SYN-VAR-0175"
+    ],
+    "relevance_label_origin": "synthetic_programmatic_family_match",
+    "is_synthetic": true
   }
 ]

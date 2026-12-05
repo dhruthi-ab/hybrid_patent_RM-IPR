@@ -1,0 +1,38 @@
+{
+  "is_synthetic_benchmark": true,
+  "evidence_classification": "SYNTHETIC_DEMONSTRATION_ONLY",
+  "relevance_label_origins": [
+    "synthetic_programmatic_family_match"
+  ],
+  "val_count": 21,
+  "test_count": 31,
+  "val_test_family_overlap": 0,
+  "val_test_doc_overlap": 0,
+  "corpus_provenance": {
+    "total_records": 350,
+    "unique_records": 350,
+    "unique_publications": 0,
+    "unique_applications": 0,
+    "unique_verified_families": 27,
+    "unique_families": 27,
+    "derived_dedup_keys": 27,
+    "verified_family_records": 350,
+    "verified_citation_records": 0,
+    "patents_with_citations": 350,
+    "synthetic_records": 350,
+    "verified_metadata_records": 0,
+    "ipc_populated_pct": 100.0,
+    "cpc_populated_pct": 100.0,
+    "claims_populated_pct": 100.0,
+    "description_populated_pct": 0.0,
+    "publication_number_populated_pct": 0.0,
+    "application_number_populated_pct": 0.0,
+    "assignee_populated_pct": 100.0,
+    "priority_date_populated_pct": 100.0,
+    "family_id_populated_pct": 100.0,
+    "provenance_sources": [
+      "synthetic:authored_demo_seed",
+      "synthetic:programmatic_demo_variant"
+    ]
+  }
+}

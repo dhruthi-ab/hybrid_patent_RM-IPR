@@ -1,0 +1,53 @@
+{
+  "corpus_provenance": {
+    "total_records": 1000,
+    "unique_records": 1000,
+    "unique_publications": 0,
+    "unique_applications": 0,
+    "unique_verified_families": 0,
+    "unique_families": 0,
+    "derived_dedup_keys": 1000,
+    "verified_family_records": 0,
+    "verified_citation_records": 0,
+    "patents_with_citations": 0,
+    "synthetic_records": 0,
+    "verified_metadata_records": 0,
+    "ipc_populated_pct": 100.0,
+    "cpc_populated_pct": 0.0,
+    "claims_populated_pct": 0.0,
+    "description_populated_pct": 0.0,
+    "publication_number_populated_pct": 0.0,
+    "application_number_populated_pct": 0.0,
+    "assignee_populated_pct": 0.0,
+    "priority_date_populated_pct": 0.0,
+    "family_id_populated_pct": 0.0,
+    "provenance_sources": [
+      "real:ccdv_patent_classification"
+    ]
+  },
+  "qrels_audit": {
+    "total_judgments": 56,
+    "unique_queries": 10,
+    "unique_reviewers": [
+      "curated_baseline_annotator"
+    ],
+    "independent_human_reviewers": [],
+    "human_reviewed_count": 0,
+    "adjudicated_consensus_count": 0,
+    "curated_pending_verification_count": 56,
+    "invalid_synthetic_count": 0,
+    "missing_from_corpus": 0,
+    "corpus_is_synthetic": false,
+    "benchmark_grade_status": "CURATED_REAL_CORPUS_PENDING_INDEPENDENT_REVIEW"
+  },
+  "inter_annotator_kappa": {
+    "status": "pending_independent_annotations",
+    "reviewers": [],
+    "n_shared_pairs": 0,
+    "kappa": null
+  },
+  "val_queries": 4,
+  "test_queries": 6,
+  "best_alpha": 0.1,
+  "is_synthetic_benchmark": false
+}

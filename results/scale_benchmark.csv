@@ -1,0 +1,16 @@
+Collection_Size,Collection_Origin,Unique_Patent_IDs,Indexed_Fields,Index_Build_ms,Embedding_Memory_MB,Retrieval_Mode,Mean_Latency_ms,P50_Latency_ms,P95_Latency_ms,Throughput_QPS
+1000,unique_authentic_records_1000,1000,whole_document,82469.6,1.46,BM25 (Lexical),64.47,61.65,79.6,15.51
+1000,unique_authentic_records_1000,1000,whole_document,82469.6,1.46,Dense SBERT,40.39,38.0,58.91,24.76
+1000,unique_authentic_records_1000,1000,whole_document,82469.6,1.46,Hybrid Convex,41.79,42.9,50.13,23.93
+1000,unique_authentic_records_1000,1000,whole_document,82469.6,1.46,Hybrid RRF,37.37,35.94,47.48,26.76
+1000,unique_authentic_records_1000,1000,whole_document,82469.6,1.46,"Cross-Encoder (Adaptive M<=12, batch=32)",1101.33,1123.04,1341.81,0.91
+2500,unique_authentic_records_2500,2500,whole_document,227728.9,3.66,BM25 (Lexical),88.77,69.49,168.56,11.27
+2500,unique_authentic_records_2500,2500,whole_document,227728.9,3.66,Dense SBERT,49.68,48.19,58.82,20.13
+2500,unique_authentic_records_2500,2500,whole_document,227728.9,3.66,Hybrid Convex,60.11,56.79,88.16,16.64
+2500,unique_authentic_records_2500,2500,whole_document,227728.9,3.66,Hybrid RRF,71.6,68.45,106.67,13.97
+2500,unique_authentic_records_2500,2500,whole_document,227728.9,3.66,"Cross-Encoder (Adaptive M<=12, batch=32)",1210.14,1275.73,1487.57,0.83
+5000,unique_authentic_records_5000,5000,whole_document,470035.8,7.32,BM25 (Lexical),222.0,133.99,585.57,4.5
+5000,unique_authentic_records_5000,5000,whole_document,470035.8,7.32,Dense SBERT,85.91,79.02,110.21,11.64
+5000,unique_authentic_records_5000,5000,whole_document,470035.8,7.32,Hybrid Convex,78.82,76.32,99.53,12.69
+5000,unique_authentic_records_5000,5000,whole_document,470035.8,7.32,Hybrid RRF,77.81,74.2,96.11,12.85
+5000,unique_authentic_records_5000,5000,whole_document,470035.8,7.32,"Cross-Encoder (Adaptive M<=12, batch=32)",1121.3,1026.8,1482.69,0.89

@@ -1,0 +1,322 @@
+{
+  "n_examples": 120,
+  "evidence_origin": "INTERNAL_CURATED_VALIDATION_SET",
+  "independently_human_reviewed": false,
+  "review_status": "curated_pending_independent_review",
+  "dataset_name": "Expanded Element-Disjoint Claim-Mapping Validation Dataset (120 Pairs)",
+  "accuracy": 0.925,
+  "macro_f1": 0.9249,
+  "weighted_f1": 0.9249,
+  "per_class": {
+    "Missing": {
+      "precision": 0.8889,
+      "recall": 1.0,
+      "f1": 0.9412,
+      "support": 40
+    },
+    "Partial": {
+      "precision": 0.8974,
+      "recall": 0.875,
+      "f1": 0.8861,
+      "support": 40
+    },
+    "Exact": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9474,
+      "support": 40
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "Missing",
+      "Partial",
+      "Exact"
+    ],
+    "matrix": [
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        5,
+        35,
+        0
+      ],
+      [
+        0,
+        4,
+        36
+      ]
+    ]
+  },
+  "cv_calibration": {
+    "n_folds": 5,
+    "cv_type": "GroupKFold_by_element_text",
+    "oof_brier_score": 0.0719,
+    "oof_ece": 0.1794,
+    "oof_calibrator_accuracy": 0.9583
+  },
+  "errors": [
+    {
+      "pair_id": "CM_17",
+      "domain": "Batteries (H01M)",
+      "section": "Claims",
+      "element_text": "an elastic fluoroelastomer buffer interlayer configured to suppress lithium dendrite growth",
+      "passage_text": "A battery separator coated with a rigid alumina ceramic layer to improve thermal stability during cycling.",
+      "semantic_similarity": 0.2479,
+      "keyword_overlap": 0.0,
+      "exact_keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Addresses battery interlayer coating, but uses rigid ceramic for thermal stability rather than elastic fluoroelastomer for dendrites."
+    },
+    {
+      "pair_id": "CM_25",
+      "domain": "Robotics (B25J)",
+      "section": "Abstract",
+      "element_text": "articulated robotic gripper fingers with tactile force feedback actuators",
+      "passage_text": "A pneumatic suction end-effector lifts flat cardboard boxes using a vacuum pressure switch.",
+      "semantic_similarity": 0.2437,
+      "keyword_overlap": 0.0,
+      "exact_keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Shares robotic manipulator end-effector grasping, but uses vacuum suction instead of articulated fingers and tactile actuators."
+    },
+    {
+      "pair_id": "CM_52",
+      "domain": "Semiconductors (H01L)",
+      "section": "Claims",
+      "element_text": "floating-gate tunneling MOS memory transistor with controlled drain withstanding voltage",
+      "passage_text": "An EEPROM cell comprising a floating-gate tunneling metal-oxide-semiconductor transistor having a drain region configured with a specified withstanding voltage during read and discharge.",
+      "semantic_similarity": 0.4319,
+      "keyword_overlap": 0.7273,
+      "exact_keyword_overlap": 0.7273,
+      "label": "Exact",
+      "predicted_label": "Partial",
+      "is_correct": false,
+      "matched_terms": [
+        "drain",
+        "floating",
+        "floating-gate",
+        "gate",
+        "transistor",
+        "tunneling",
+        "voltage",
+        "withstanding"
+      ],
+      "rationale": "Matches floating-gate tunneling MOS cell and drain withstanding voltage specification."
+    },
+    {
+      "pair_id": "CM_64",
+      "domain": "Acoustics / Audio (H04R)",
+      "section": "Abstract",
+      "element_text": "digital convolution filters applying stored room impulse responses with variable delay lines",
+      "passage_text": "An analog spring reverb tank adds mechanical echo delay to an electric guitar amplifier signal.",
+      "semantic_similarity": 0.1866,
+      "keyword_overlap": 0.0909,
+      "exact_keyword_overlap": 0.0909,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [
+        "delay"
+      ],
+      "rationale": "Shares acoustic reverberation synthesis goal, but uses analog spring mechanics instead of digital impulse-response convolution."
+    },
+    {
+      "pair_id": "CM_69",
+      "domain": "RF / Telecom (H04B)",
+      "section": "Abstract",
+      "element_text": "passive RFID transponder diode rectifier receiver with overvoltage capacitor guard and pulse comparator",
+      "passage_text": "An active battery-powered Bluetooth beacon periodically broadcasts telemetry packets at 2.4 GHz.",
+      "semantic_similarity": 0.211,
+      "keyword_overlap": 0.0,
+      "exact_keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Shares wireless RF identification transponder role, but is active battery-powered BLE instead of passive diode-rectifier RFID."
+    },
+    {
+      "pair_id": "CM_93",
+      "domain": "Photovoltaics (H01L)",
+      "section": "Claims",
+      "element_text": "perovskite-silicon tandem solar cell with transparent indium tin oxide recombination layer",
+      "passage_text": "A multi-junction photovoltaic device stacking a perovskite top absorber over a crystalline silicon bottom cell separated by a transparent ITO recombination junction.",
+      "semantic_similarity": 0.638,
+      "keyword_overlap": 0.4167,
+      "exact_keyword_overlap": 0.4167,
+      "label": "Exact",
+      "predicted_label": "Partial",
+      "is_correct": false,
+      "matched_terms": [
+        "cell",
+        "perovskite",
+        "recombination",
+        "silicon",
+        "transparent"
+      ],
+      "rationale": "Matches perovskite-silicon tandem architecture and ITO transparent recombination layer."
+    },
+    {
+      "pair_id": "CM_96",
+      "domain": "Photolithography (G03F)",
+      "section": "Claims",
+      "element_text": "sub-resolution optical proximity correction assist bars orthogonal to primary mask features",
+      "passage_text": "A photolithography reticle having non-resolvable optical proximity correction features oriented orthogonally to adjacent resolvable pattern lines.",
+      "semantic_similarity": 0.5174,
+      "keyword_overlap": 0.3333,
+      "exact_keyword_overlap": 0.3333,
+      "label": "Exact",
+      "predicted_label": "Partial",
+      "is_correct": false,
+      "matched_terms": [
+        "correction",
+        "features",
+        "optical",
+        "proximity"
+      ],
+      "rationale": "Matches orthogonal sub-resolution optical proximity correction bars on photolithography mask."
+    },
+    {
+      "pair_id": "CM_99",
+      "domain": "Network Security (H04L)",
+      "section": "Claims",
+      "element_text": "access point locally verifying signed device certificate while asynchronously checking revocation server",
+      "passage_text": "A wireless access point validates a client's signed public-key certificate from local cache and contacts a remote authentication server for certificate revocation status.",
+      "semantic_similarity": 0.6055,
+      "keyword_overlap": 0.5455,
+      "exact_keyword_overlap": 0.5455,
+      "label": "Exact",
+      "predicted_label": "Partial",
+      "is_correct": false,
+      "matched_terms": [
+        "access",
+        "certificate",
+        "point",
+        "revocation",
+        "server",
+        "signed"
+      ],
+      "rationale": "Matches local signed certificate check plus asynchronous remote revocation query."
+    },
+    {
+      "pair_id": "CM_101",
+      "domain": "Quantum Computing (G06N)",
+      "section": "Abstract",
+      "element_text": "superconducting transmon qubit array coupled via tunable microwave flux resonators",
+      "passage_text": "A trapped-ion quantum register confines ytterbium ions in a linear RF Paul trap addressed by Raman laser pulses.",
+      "semantic_similarity": 0.1555,
+      "keyword_overlap": 0.0,
+      "exact_keyword_overlap": 0.0,
+      "label": "Partial",
+      "predicted_label": "Missing",
+      "is_correct": false,
+      "matched_terms": [],
+      "rationale": "Implements multi-qubit quantum processor, but uses laser-addressed trapped ions instead of superconducting transmons."
+    }
+  ],
+  "threshold_selection_audit": {
+    "split_audit": {
+      "n_train": 72,
+      "n_test": 48,
+      "train_unique_elements": 24,
+      "test_unique_elements": 16,
+      "shared_element_leakage": 0
+    },
+    "selected_train_preset": {
+      "name": "Balanced Partial-Recall (0.64/0.35, 0.26/0.12)",
+      "exact_sem": 0.64,
+      "exact_kw": 0.35,
+      "partial_sem": 0.26,
+      "partial_kw": 0.12
+    },
+    "test_calibrator_brier": 0.0758,
+    "test_calibrator_ece": 0.2049,
+    "threshold_comparison": [
+      {
+        "Strategy": "Legacy Heuristic (0.66/0.38, 0.42/0.22)",
+        "Train_Acc": 0.7222,
+        "Train_Macro_F1": 0.7012,
+        "Train_Partial_Recall": 0.3333,
+        "Test_Acc": 0.7917,
+        "Test_Macro_F1": 0.7691,
+        "Test_Partial_Precision": 1.0,
+        "Test_Partial_Recall": 0.375,
+        "Test_Partial_F1": 0.5455,
+        "Test_Exact_F1": 1.0,
+        "Test_Missing_F1": 0.7619
+      },
+      {
+        "Strategy": "Moderate Partial (0.65/0.36, 0.32/0.15)",
+        "Train_Acc": 0.8194,
+        "Train_Macro_F1": 0.8163,
+        "Train_Partial_Recall": 0.625,
+        "Test_Acc": 0.9375,
+        "Test_Macro_F1": 0.9369,
+        "Test_Partial_Precision": 1.0,
+        "Test_Partial_Recall": 0.8125,
+        "Test_Partial_F1": 0.8966,
+        "Test_Exact_F1": 1.0,
+        "Test_Missing_F1": 0.9143
+      },
+      {
+        "Strategy": "Balanced Partial-Recall (0.64/0.35, 0.26/0.12)",
+        "Train_Acc": 0.9028,
+        "Train_Macro_F1": 0.9025,
+        "Train_Partial_Recall": 0.875,
+        "Test_Acc": 0.9583,
+        "Test_Macro_F1": 0.9582,
+        "Test_Partial_Precision": 1.0,
+        "Test_Partial_Recall": 0.875,
+        "Test_Partial_F1": 0.9333,
+        "Test_Exact_F1": 1.0,
+        "Test_Missing_F1": 0.9412
+      },
+      {
+        "Strategy": "High Partial-Recall (0.62/0.32, 0.22/0.10)",
+        "Train_Acc": 0.8889,
+        "Train_Macro_F1": 0.891,
+        "Train_Partial_Recall": 0.9167,
+        "Test_Acc": 0.9792,
+        "Test_Macro_F1": 0.9791,
+        "Test_Partial_Precision": 1.0,
+        "Test_Partial_Recall": 0.9375,
+        "Test_Partial_F1": 0.9677,
+        "Test_Exact_F1": 1.0,
+        "Test_Missing_F1": 0.9697
+      },
+      {
+        "Strategy": "Leak-Free Calibrated Logistic Model",
+        "Train_Acc": null,
+        "Train_Macro_F1": null,
+        "Train_Partial_Recall": null,
+        "Test_Acc": 0.9792,
+        "Test_Macro_F1": 0.9791,
+        "Test_Partial_Precision": 1.0,
+        "Test_Partial_Recall": 0.9375,
+        "Test_Partial_F1": 0.9677,
+        "Test_Exact_F1": 1.0,
+        "Test_Missing_F1": 0.9697
+      }
+    ]
+  },
+  "external_validation_status": {
+    "external_path": "data/claim_mapping_external_template.json",
+    "status": "AWAITING_EXTERNAL_HUMAN_REVIEWED_DATA",
+    "evidence_origin": "EXTERNAL_INDEPENDENT_HUMAN_REVIEW",
+    "independently_human_reviewed": false,
+    "external_examples_count": 0,
+    "internal_overlap_count": 0,
+    "review_status": "pending_external_annotations",
+    "metrics": null
+  }
+}
