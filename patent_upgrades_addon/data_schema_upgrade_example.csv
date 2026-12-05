@@ -1,3 +1,0 @@
-patent_id,title,abstract,claims,family_id,priority_date,publication_date,filing_date,cpc_class,ipc_section,citation_ids,forward_citations,source_url
-P001,Example patent,Example technical disclosure,An example claim,PATFAM001,2020-01-10,2021-07-15,2020-01-10,G06F,A,,"","https://example.org/patent/P001"
-P002,Family member,Related disclosure,Another example claim,PATFAM001,2020-01-10,2022-02-20,2020-01-10,G06F,A,P001,,"https://example.org/patent/P002"
