@@ -1,6 +1,0 @@
-Strategy,Train_Acc,Train_Macro_F1,Train_Partial_Recall,Test_Acc,Test_Macro_F1,Test_Partial_Precision,Test_Partial_Recall,Test_Partial_F1,Test_Exact_F1,Test_Missing_F1
-"Legacy Heuristic (0.66/0.38, 0.42/0.22)",0.7222,0.7012,0.3333,0.7917,0.7691,1.0,0.375,0.5455,1.0,0.7619
-"Moderate Partial (0.65/0.36, 0.32/0.15)",0.8194,0.8163,0.625,0.9375,0.9369,1.0,0.8125,0.8966,1.0,0.9143
-"Balanced Partial-Recall (0.64/0.35, 0.26/0.12)",0.9028,0.9025,0.875,0.9583,0.9582,1.0,0.875,0.9333,1.0,0.9412
-"High Partial-Recall (0.62/0.32, 0.22/0.10)",0.8889,0.891,0.9167,0.9792,0.9791,1.0,0.9375,0.9677,1.0,0.9697
-Leak-Free Calibrated Logistic Model,,,,0.9792,0.9791,1.0,0.9375,0.9677,1.0,0.9697

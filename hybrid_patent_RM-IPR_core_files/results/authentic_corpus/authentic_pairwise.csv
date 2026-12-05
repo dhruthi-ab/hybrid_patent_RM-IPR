@@ -1,6 +1,0 @@
-Comparison,Baseline,Challenger,Baseline_MAP,Challenger_MAP,Delta_MAP_95CI,Baseline_nDCG10,Challenger_nDCG10,Baseline_Latency_ms,Challenger_Latency_ms,Wilcoxon_p
-BM25 vs Dense SBERT,BM25 (Okapi Lexical),SBERT (Dense MiniLM),0.8386,0.837,"-0.0016 [-0.1513, 0.1481]",0.8555,0.8607,34.67,16.74,1.000e+00 (ns) [low-n]
-BM25 vs Hybrid Convex,BM25 (Okapi Lexical),Hybrid Convex (a=0.1),0.8386,0.9017,"+0.0631 [-0.0220, 0.1481]",0.8555,0.8811,34.67,12.98,5.000e-01 (ns) [low-n]
-BM25 vs Hybrid RRF,BM25 (Okapi Lexical),Hybrid RRF (k=60),0.8386,0.8912,"+0.0526 [-0.0060, 0.1296]",0.8555,0.889,34.67,14.06,5.000e-01 (ns) [low-n]
-Hybrid Convex vs Query Refinement,Hybrid Convex (a=0.1),Query Refinement + Hybrid,0.9017,0.8292,"-0.0725 [-0.1667, -0.0030]",0.8811,0.8452,12.98,54.64,2.500e-01 (ns) [low-n]
-Cross-Encoder Fixed-20 vs Adaptive,Cross-Encoder Fixed-20 (Cold),"Cross-Encoder Adaptive (M<=12, batch=32, 256 tok)",0.8981,0.8054,"-0.0927 [-0.2000, 0.0000]",0.8857,0.8452,2167.34,1463.55,5.000e-01 (ns) [low-n]

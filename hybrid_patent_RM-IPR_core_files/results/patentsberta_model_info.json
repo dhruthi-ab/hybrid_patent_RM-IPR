@@ -1,7 +1,0 @@
-{
-  "model_id": "AI-Growth-Lab/PatentSBERTa",
-  "embedding_dim": 768,
-  "max_seq_length": 512,
-  "sha": "3ff1d553c861d8f5bfd902333d97fc95eb6b4c8f",
-  "last_modified": "2023-02-16T18:25:30.000Z"
-}

@@ -1,6 +1,0 @@
-Configuration,Queries,Strategy,Max_Candidates,Batch_Size,Max_Tokens,Cache_Enabled,MAP,MAP_95CI,MRR,nDCG@10,Avg_Latency_ms,Speedup_vs_Baseline
-Stage-1 Hybrid Only (No Re-Rank),31,fixed_top_k,0,32,512,False,0.6865,"0.6865 [0.6593, 0.7125]",0.9785,0.7592,67.98,1.00x
-"Baseline Fixed-20 (512 tok, Cold)",31,fixed_top_k,20,1,512,False,0.6561,"0.6561 [0.6389, 0.6743]",1.0,0.7391,1851.59,1.00x
-"Batched Fixed-20 (batch=32, 256 tok, Cold)",31,fixed_top_k,20,32,256,False,0.6549,"0.6549 [0.6385, 0.6724]",1.0,0.74,1477.48,1.25x
-"Adaptive Margin (M<=12, batch=32, 256 tok, Cold)",31,adaptive_margin,12,32,256,False,0.6626,"0.6626 [0.6373, 0.6917]",0.9462,0.7283,841.77,2.20x
-Adaptive Margin + Cache (Warm Repeat),31,adaptive_margin,12,32,256,True,0.6626,"0.6626 [0.6373, 0.6917]",0.9462,0.7283,19.08,97.03x
